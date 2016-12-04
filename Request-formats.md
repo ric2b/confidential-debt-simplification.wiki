@@ -79,13 +79,13 @@ E:{
 > **Response from the Main server**
 ```
 E:{
-    "response": "UOMe",
     "group_uuid": "G1",
     "UOMe": "#1234
 }
 ```
 
 ### Possible error responses
+- 201 Created: The request was successful and the server sends the response shown above
 - 400 Bad request: Wrong format or one or more of G1, C1 in G1 or C2 in G1 do not exist
 - 401 Unauthorized: Signature verification failed
 - 403 Forbidden: User is not permitted to do this
