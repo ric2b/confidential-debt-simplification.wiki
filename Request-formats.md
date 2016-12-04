@@ -79,8 +79,11 @@ E:{
 > **Response: 201 Created**
 ```
 E:{
+    "uome_uuid": "#1234",
     "group_uuid": "G1",
-    "UOMe": "#1234
+    "user": "C1",
+    "borrower": "C2",
+    "value": 1000,
 }
 ```
 
