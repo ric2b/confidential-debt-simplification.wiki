@@ -62,7 +62,7 @@ User C2 received a correct response from the group server after a JOIN request a
 > [Response](#group-join-response)
 
 ## ISSUE UOMe
-User C1 issues UOMe with C2 for group G1.
+User C1 issues UOMe to C2 in group G1.
 
 > **C1 -> Proxy server -> Main server**
 >
