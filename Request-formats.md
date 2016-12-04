@@ -38,6 +38,7 @@ User C2 has a secret code for an invite to G1 from C1.
 }
 ```
 > Sent from C2 to group server.
+> [Response](#group-join-response)
 
 
 ## MAIN SERVER JOIN
@@ -50,6 +51,7 @@ JOIN request sent by C2 to the main server (via the proxy server) after the grou
 }
 ```
 > Sent from C2 to the proxy server, which forwards it to the main server.
+> [Response](#main-server-join-response)
 
 ## CONFIRM JOIN
 User C2 received a correct response from the group server after a JOIN request and answer to confirm he wants to join
@@ -61,6 +63,7 @@ User C2 received a correct response from the group server after a JOIN request a
 }
 ```
 > Sent from C2 to the group server.
+> [Response](#group-join-response)
 
 ## ISSUE UOMe
 User C1 issues UOMe with C2 for group G1.
@@ -76,6 +79,7 @@ E:{
 }
 ```
 > Sent from C1 to the proxy server, which forwards it to the main server.
+> [Response](#issue-uome-response)
 
 ## CANCEL UOMe
 User C1 cancels UOMe #1234 for group G1 with C2.
@@ -89,6 +93,7 @@ E:{
 }
 ```
 > Sent from C1 to the proxy server, which forwards it to the main server.
+> [Response](#generic-ack-response)
 
 ## PENDING UOMes
 User C2 checks his pending UOMe's for group G1.
@@ -101,6 +106,7 @@ E:{
 }
 ```
 > Sent from C2 to the proxy server, which forwards it to the main server.
+> [Response](#pending-uomes-response)
 
 ## ACCEPT UOMe
 User C2 accepts UOMe #1234 with C2
@@ -113,6 +119,7 @@ E:{
 }
 ```
 > Sent from C2 to the proxy server, which forwards it to the main server.
+> [Response](#accept-uome-response)
 
 ## CHECK TOTALS
 User C1 checks his simplified debts for group G1.
@@ -126,6 +133,7 @@ E:{
 }
 ```
 > Sent from C1 to the proxy server, which forwards it to the main server.
+> [Response](#check-totals-response)
 
 
 # Group server responses
@@ -136,6 +144,7 @@ E:{
 ## GROUP SERVER GENERIC ACK RESPONSE
 Response sent when there is nothing to respond :-p
 Empty HTTP response with 200 code
+
 
 ## GROUP JOIN RESPONSE
 Response to a JOIN request from user C2 invited by C1 for group G1.
