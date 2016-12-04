@@ -1,6 +1,6 @@
 # Client Requests
 
-- INVITE
+- [INVITE](#invite)
 - JOIN
 - CONFIRM JOIN
 - UOMe
