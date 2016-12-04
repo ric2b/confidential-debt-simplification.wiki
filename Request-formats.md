@@ -9,9 +9,9 @@
 - [MAIN SERVER JOIN](#main-server-join)
 - [CONFIRM JOIN](#confirm-join)
 - [ISSUE UOMe](#issue-uome)
+- [CANCEL UOMe](#cancel-uome)
 - [PENDING UOMes](#pending-uomes)
 - [ACCEPT UOMe](#accept-uome)
-- [CANCEL UOMe](#cancel-uome)
 - [CHECK TOTALS](#check-totals)
 
 ## GROUP INVITE
