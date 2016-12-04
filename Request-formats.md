@@ -164,7 +164,9 @@ Response to a JOIN request from user C2 invited by C1 for group G1.
 - [GENERIC ACK](#main-server-generic-ack-response)
 - [MAIN SERVER JOIN](#main-server-join-response)
 - [ISSUE UOMe](#issue-uome-response)
+- [CANCEL UOMe](#cancel-uome-response)
 - [PENDING UOMes](#pending-uomes-response)
+- [ACCEPT UOMe](#accept-uome-response)
 - [CHECK TOTALS](#check-totals-response)
 
 
