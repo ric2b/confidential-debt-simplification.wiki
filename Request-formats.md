@@ -85,7 +85,7 @@ E:{
     "user": "C1",
     "borrower": "C2",
     "value": 1000,
-    "signature": "{"#1234", G1, C1, C2, 1000}!M"
+    "signature": "{#1234, G1, C1, C2, 1000}!M"
 }
 # Notes: the UOMe data and signature is sent so C1 can prove that uome_uuid has those values
 ```
