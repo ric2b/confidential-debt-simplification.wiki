@@ -1,8 +1,4 @@
-- [CLIENT REQUESTS](#client-requests)
-- [GROUP SERVER RESPONSES](#group-server-responses)
-- [MAIN SERVER RESPONSES](#main-server-responses)
-
-# Client Requests
+# Requests
 
 - [GROUP INVITE](#group-invite)
 - [GROUP JOIN](#group-join)
@@ -67,19 +63,32 @@ User C2 received a correct response from the group server after a JOIN request a
 
 ## ISSUE UOMe
 User C1 issues UOMe with C2 for group G1.
+
+> **C1 -> Proxy server -> Main server**
+>
+> **POST: /issue-uome**
 >```
 E:{
-    "group_uuid": "G1",
-    "request": "UOMe",
-    "user": "C1",
+    "group_uuid": "G1",       # because the main server handles multiple different groups
+    "user": "C1",             # users are identified by their public signing keys
     "borrower": "C2",
-    "amount": "1000",
-    "salt": "1234",
-    "signature": "{C1, C2, 1000, 1234}!C1"
+    "value": 1000,           # uome values are **in cents** and **must be positive**
+    "signature": "{G1, C1, C2, value}!C1" # NOTE: the salt was removed since it serves no purpose in this request.
 }
 ```
-> Sent from C1 to the proxy server, which forwards it to the main server.
-> [Response](#issue-uome-response)
+> **Response from the Main server**
+```
+E:{
+    "response": "UOMe",
+    "group_uuid": "G1",
+    "UOMe": "#1234
+}
+```
+
+### Possible error responses
+- 400 Bad request: Wrong format or one or more of G1, C1 in G1 or C2 in G1 do not exist
+- 401 Unauthorized: Signature verification failed
+- 403 Forbidden: User is not permitted to do this
 
 ## CANCEL UOMe
 User C1 cancels UOMe #1234 for group G1 with C2.
