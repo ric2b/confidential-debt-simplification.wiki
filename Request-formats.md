@@ -16,7 +16,7 @@
 
 ## GROUP INVITE
 Users C1 invites user C2 to G1 (group 1). 
-```
+>```
 {
     "request": "INVITE",
     "user": "C1",
@@ -29,7 +29,7 @@ Users C1 invites user C2 to G1 (group 1).
 
 ## GROUP JOIN
 User C2 has a secret code for an invite to G1 from C1.
-```
+>```
 {
     "request": "JOIN", 
     "user": "C2",
@@ -42,7 +42,7 @@ User C2 has a secret code for an invite to G1 from C1.
 
 ## MAIN SERVER JOIN
 JOIN request sent by C2 to the main server (via the proxy server) after the group server accepts it's registration.
-```
+>```
 {
     "group_uuid": "G1"
     "request": "JOIN", 
@@ -53,7 +53,7 @@ JOIN request sent by C2 to the main server (via the proxy server) after the grou
 
 ## CONFIRM JOIN
 User C2 received a correct response from the group server after a JOIN request and answer to confirm he wants to join
-```
+>```
 {
     "request": "CONFIRM JOIN",
     "user": "C2",
@@ -64,7 +64,7 @@ User C2 received a correct response from the group server after a JOIN request a
 
 ## ISSUE UOMe
 User C1 issues UOMe with C2 for group G1.
-```
+>```
 E:{
     "group_uuid": "G1",
     "request": "UOMe",
@@ -79,7 +79,7 @@ E:{
 
 ## CANCEL UOMe
 User C1 cancels UOMe #1234 for group G1 with C2.
-```
+>```
 E:{
     "group_uome": "G1",
     "request": "CANCEL",
@@ -92,7 +92,7 @@ E:{
 
 ## PENDING UOMes
 User C2 checks his pending UOMe's for group G1.
-```
+>```
 E:{
     "group_uuid": "G1",
     "request": "PENDING",
@@ -104,7 +104,7 @@ E:{
 
 ## ACCEPT UOMe
 User C2 accepts UOMe #1234 with C2
-```
+>```
 E:{
     "request": "ACCEPT",
     "user": "C2",
@@ -116,7 +116,7 @@ E:{
 
 ## CHECK TOTALS
 User C1 checks his simplified debts for group G1.
-```
+>```
 E:{
     "group_uuid": "G1",
     "request": "TOTALS",
