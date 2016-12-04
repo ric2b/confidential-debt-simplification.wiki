@@ -93,7 +93,7 @@ E:{
 }
 ```
 > Sent from C1 to the proxy server, which forwards it to the main server.
-> [Response](#generic-ack-response)
+> [Response](#main-server-generic-ack-response)
 
 ## PENDING UOMes
 User C2 checks his pending UOMe's for group G1.
