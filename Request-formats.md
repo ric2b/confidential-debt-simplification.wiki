@@ -1,15 +1,16 @@
 # Client Requests
 
-- [INVITE](#invite)
-- JOIN
-- CONFIRM JOIN
-- UOMe
-- PENDING
-- ACCEPT
-- CANCEL
-- TOTALS
+- [GROUP INVITE](#group-invite)
+- [GROUP JOIN](#group-join)
+- [MAINSERVER JOIN](#mainserver-join)
+- [CONFIRM JOIN](#confirm-join)
+- [ISSUE UOMe](#issue-uome)
+- [PENDING UOMes](#pending-uomes)
+- [ACCEPT UOMe](#accept-uome)
+- [CANCEL UOMe](#cancel-uome)
+- [CHECK TOTALS](#check-totals)
 
-## INVITE
+## GROUP INVITE
 Users C1 invites user C2 to G1 (group 1). 
 ```
 {
@@ -22,7 +23,7 @@ Users C1 invites user C2 to G1 (group 1).
 ```
 > Sent from C1 to the group server.
 
-## JOIN
+## GROUP JOIN
 User C2 has a secret code for an invite to G1 from C1.
 ```
 {
@@ -57,7 +58,7 @@ User C2 received a correct response from the group server after a JOIN request a
 ```
 > Sent from C2 to the group server.
 
-## Issue UOMe
+## ISSUE UOMe
 User C1 issues UOMe with C2 for group G1.
 ```
 E:{
@@ -72,7 +73,7 @@ E:{
 ```
 > Sent from C1 to the proxy server, which forwards it to the main server.
 
-## CANCEL
+## CANCEL UOMe
 User C1 cancels UOMe #1234 for group G1 with C2.
 ```
 E:{
@@ -85,7 +86,7 @@ E:{
 ```
 > Sent from C1 to the proxy server, which forwards it to the main server.
 
-## PENDING
+## PENDING UOMes
 User C2 checks his pending UOMe's for group G1.
 ```
 E:{
@@ -97,7 +98,7 @@ E:{
 ```
 > Sent from C2 to the proxy server, which forwards it to the main server.
 
-## ACCEPT
+## ACCEPT UOMe
 User C2 accepts UOMe #1234 with C2
 ```
 E:{
@@ -109,7 +110,7 @@ E:{
 ```
 > Sent from C2 to the proxy server, which forwards it to the main server.
 
-## TOTALS
+## CHECK TOTALS
 User C1 checks his simplified debts for group G1.
 ```
 E:{
