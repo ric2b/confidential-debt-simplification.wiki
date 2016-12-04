@@ -130,20 +130,19 @@ E:{
 
 # Group server responses
 
-- ACK
-- JOIN
+- [GENERIC ACK](#group-server-generic-ack-response)
+- [GROUP JOIN](#group-join-response)
 
-
-
-## ACK
+## GROUP SERVER GENERIC ACK RESPONSE
 Response sent when there is nothing to respond :-p
 Empty HTTP response with 200 code
 
-## JOIN
-Response to a JOIN request from user C2 invited by C1
+## GROUP JOIN RESPONSE
+Response to a JOIN request from user C2 invited by C1 for group G1.
 ```
 {
     "response": "JOIN",
+    "group_uuid": "G1",
     "main_server_signature": "{C2}!M",
     "inviter_signature": {C1, C2, c2@y.com}!C1,
     "register_server_signature": {C1, C2, c2@y.com}!C1
@@ -153,14 +152,14 @@ Response to a JOIN request from user C2 invited by C1
 
 # Main server responses
 
-- [GENERIC ACK](#generic-ack-response)
+- [GENERIC ACK](#main-server-generic-ack-response)
 - [MAIN SERVER JOIN](#main-server-join-response)
 - [ISSUE UOMe](#issue-uome-response)
 - [PENDING UOMes](#pending-uomes-response)
 - [CHECK TOTALS](#check-totals-response)
 
 
-## GENERIC ACK RESPONSE
+## MAIN SERVER GENERIC ACK RESPONSE
 Response sent when there is nothing to respond :-p
 Empty HTTP response with 200 code
 
