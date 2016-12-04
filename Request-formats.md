@@ -1,8 +1,12 @@
+- [CLIENT REQUESTS](#client-requests)
+- [GROUP SERVER RESPONSES](#group-server-responses)
+- [MAIN SERVER RESPONSES](#main-server-responses)
+
 # Client Requests
 
 - [GROUP INVITE](#group-invite)
 - [GROUP JOIN](#group-join)
-- [MAINSERVER JOIN](#mainserver-join)
+- [MAIN SERVER JOIN](#main-server-join)
 - [CONFIRM JOIN](#confirm-join)
 - [ISSUE UOMe](#issue-uome)
 - [PENDING UOMes](#pending-uomes)
@@ -36,7 +40,7 @@ User C2 has a secret code for an invite to G1 from C1.
 > Sent from C2 to group server.
 
 
-## MAINSERVER JOIN
+## MAIN SERVER JOIN
 JOIN request sent by C2 to the main server (via the proxy server) after the group server accepts it's registration.
 ```
 {
@@ -123,13 +127,13 @@ E:{
 ```
 > Sent from C1 to the proxy server, which forwards it to the main server.
 
-# Responses
+
+# Group server responses
 
 - ACK
 - JOIN
-- UOMe
-- PENDING
-- TOTALS
+
+
 
 ## ACK
 Response sent when there is nothing to respond :-p
@@ -146,30 +150,47 @@ Response to a JOIN request from user C2 invited by C1
 }
 ```
 
-## MAINSERVER JOIN
+
+# Main server responses
+
+- [GENERIC ACK](#generic-ack-response)
+- [MAIN SERVER JOIN](#main-server-join-response)
+- [ISSUE UOMe](#issue-uome-response)
+- [PENDING UOMes](#pending-uomes-response)
+- [CHECK TOTALS](#check-totals-response)
+
+
+## GENERIC ACK RESPONSE
+Response sent when there is nothing to respond :-p
+Empty HTTP response with 200 code
+
+## MAIN SERVER JOIN RESPONSE
 JOIN response from the main server
-Response to a JOIN request from user C2 invited by C1
+Response to a JOIN request from user C1 to group G1.
 ```
 {
     "response": "JOIN",
-    "main_server_signature": "{C2}!M"
+    "group_uuid": "G1",
+    "main_server_signature": "{C1}!M"
 }
 ```
 
-## UOMe
-Response to UOMe request from user C1 with teh UOMe ID #1234
+## ISSUE UOMe RESPONSE
+Response to UOMe request from user C1 with the UOMe ID #1234 from group G1.
 ```
 E:{
     "response": "UOMe",
+    "group_uuid": "G1",
     "UOMe": "#1234
 }
 ```
 
-## PENDING
-Response to PENDING request from user C1
+## PENDING UOMes RESPONSE
+Response to PENDING request from user C1 for group G1.
 ```
 E:{
     "response": "PENDING",
+    "group_uuid": "G1",
     "entries": [
         {
             "id": "#1234",
@@ -183,11 +204,12 @@ E:{
 }
 ```
 
-## TOTALS
-Response to TOTALS request from user C1
+## CHECK TOTALS RESPONSE
+Response to TOTALS request from user C1 for group G1.
 ```
 E:{
     "response": "TOTALS",
+    "group_uuid": "G1",
     "entries": [
         {
             "other_user": "C2",
