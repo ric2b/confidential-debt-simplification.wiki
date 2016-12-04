@@ -76,7 +76,7 @@ E:{
     "signature": "{G1, C1, C2, value}!C1" # NOTE: the salt was removed since it serves no purpose in this request.
 }
 ```
-> **Response from the Main server**
+> **Response: 201 Created**
 ```
 E:{
     "group_uuid": "G1",
@@ -84,8 +84,7 @@ E:{
 }
 ```
 
-### Possible error responses
-- 201 Created: The request was successful and the server sends the response shown above
+### Possible errors
 - 400 Bad request: Wrong format or one or more of G1, C1 in G1 or C2 in G1 do not exist
 - 401 Unauthorized: Signature verification failed
 - 403 Forbidden: User is not permitted to do this
