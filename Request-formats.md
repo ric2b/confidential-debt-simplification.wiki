@@ -1,4 +1,4 @@
-# Requests
+# Client Requests
 
 - INVITE
 - JOIN
@@ -10,7 +10,7 @@
 - TOTALS
 
 ## INVITE
-Users C1 invites user C2
+Users C1 invites user C2 to G1 (group 1). 
 ```
 {
     "request": "INVITE",
@@ -20,9 +20,10 @@ Users C1 invites user C2
     "inviter_signature": "{C1, C2, c2@y.com}!C1"
 }
 ```
+> Sent from C1 to the group server.
 
 ## JOIN
-User C2 has a secret code for an invite from C1
+User C2 has a secret code for an invite to G1 from C1.
 ```
 {
     "request": "JOIN", 
@@ -31,18 +32,22 @@ User C2 has a secret code for an invite from C1
     "invite_signature": "{C2, 1234}!C2"
 }
 ```
+> Sent from C2 to group server.
+
 
 ## MAINSERVER JOIN
-JOIN request sent by the register server after C2 sends him a JOIN request
+JOIN request sent by C2 to the main server (via the proxy server) after the group server accepts it's registration.
 ```
 {
+    "group_uuid": "G1"
     "request": "JOIN", 
     "user": "C2"
 }
 ```
+> Sent from C2 to the proxy server, which forwards it to the main server.
 
 ## CONFIRM JOIN
-User C2 received a correct response from the Register server after a JOIN request and answer to confirm he wants to join
+User C2 received a correct response from the group server after a JOIN request and answer to confirm he wants to join
 ```
 {
     "request": "CONFIRM JOIN",
@@ -50,11 +55,13 @@ User C2 received a correct response from the Register server after a JOIN reques
     "signature": "{C1, C2, c2@y.com}!C2"
 }
 ```
+> Sent from C2 to the group server.
 
-## UOMe
-User C1 issues UOMe with C2
+## Issue UOMe
+User C1 issues UOMe with C2 for group G1.
 ```
 E:{
+    "group_uuid": "G1",
     "request": "UOMe",
     "user": "C1",
     "borrower": "C2",
@@ -63,49 +70,57 @@ E:{
     "signature": "{C1, C2, 1000, 1234}!C1"
 }
 ```
-
-## PENDING
-User C1 checks his pending UOMe's
-```
-E:{
-    "request": "PENDING",
-    "user": "C1",
-    "signature": "{C1, 1234}!C1"
-}
-```
-
-## ACCEPT
-User C1 accepts UOMe #1234 with C2
-```
-E:{
-    "request": "ACCEPT",
-    "user": "C1",
-    "UOMe": "#1234",
-    "signature": "{C1, #1234}!C1"
-}
-```
+> Sent from C1 to the proxy server, which forwards it to the main server.
 
 ## CANCEL
-User C1 cancels UOMe #1234 with C2
+User C1 cancels UOMe #1234 for group G1 with C2.
 ```
 E:{
+    "group_uome": "G1",
     "request": "CANCEL",
     "user": "C1",
     "UOMe": "#1234",
     "signature": "{C1, #1234}!C1"
 }
 ```
+> Sent from C1 to the proxy server, which forwards it to the main server.
 
-## TOTALS
-User C1 accepts UOMe #1234 with C2
+## PENDING
+User C2 checks his pending UOMe's for group G1.
 ```
 E:{
+    "group_uuid": "G1",
+    "request": "PENDING",
+    "user": "C2",
+    "signature": "{C2, 1234}!C2"
+}
+```
+> Sent from C2 to the proxy server, which forwards it to the main server.
+
+## ACCEPT
+User C2 accepts UOMe #1234 with C2
+```
+E:{
+    "request": "ACCEPT",
+    "user": "C2",
+    "UOMe": "#1234",
+    "signature": "{C2, #1234}!C2"
+}
+```
+> Sent from C2 to the proxy server, which forwards it to the main server.
+
+## TOTALS
+User C1 checks his simplified debts for group G1.
+```
+E:{
+    "group_uuid": "G1",
     "request": "TOTALS",
     "user": "C1",
     "salt": "1234",
     "signature": "{C1, 1234}!C1"
 }
 ```
+> Sent from C1 to the proxy server, which forwards it to the main server.
 
 # Responses
 
