@@ -73,8 +73,9 @@ E:{
     "user": "C1",             # users are identified by their public signing keys
     "borrower": "C2",
     "value": 1000,           # uome values are **in cents** and **must be positive**
-    "signature": "{G1, C1, C2, value}!C1" # NOTE: the salt was removed since it serves no purpose in this request.
+    "signature": "{G1, C1, C2, value}!C1" 
 }
+# Notes: the salt was removed since it serves no purpose in this request.
 ```
 > **Response: 201 Created**
 ```
@@ -84,7 +85,9 @@ E:{
     "user": "C1",
     "borrower": "C2",
     "value": 1000,
+    "signature": "{uome_uuid, G1, C1, C2, value}!M"
 }
+# Notes: the UOMe data and signature is sent so C1 can prove that uome_uuid has those values
 ```
 
 ### Possible errors
