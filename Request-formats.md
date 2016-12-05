@@ -12,29 +12,73 @@
 
 ## GROUP INVITE
 Users C1 invites user C2 to G1 (group 1). 
+> **C1 -> Group server**
+>
+> **POST: /invite-user**
 >```
 {
-    "request": "INVITE",
+    "group_uuid": "G1",  # not necessary but makes group servers that serve multiple groups possible.
     "user": "C1",
     "invitee": "C2",
     "invite_email": "c2@y.com",
-    "inviter_signature": "{C1, C2, c2@y.com}!C1"
+    "inviter_signature": "{G1, C1, C2, c2@y.com}!C1"
 }
+# Notes: 
 ```
-> Sent from C1 to the group server.
+> **Response: 202 Accepted**
+>
+```
+{
+    "group_uuid": "G1",
+    "user": "C1",
+    "invitee": "C2",
+    "invite_email": "c2@y.com",
+    "group_server_signature": {G1, C1, C2, c2@y.com}!G
+}
+# Notes: An invitation e-mail with a secret code is sent to c2@y.com
+```
+
+### Possible errors
+- 400 Bad request: Wrong format or one or more C1 in G1 or C2 in G1 do not exist
+- 401 Unauthorized: Signature verification failed
+- 403 Forbidden: User isn't in the group, can't invite
+
 
 ## GROUP JOIN
 User C2 has a secret code for an invite to G1 from C1.
+
+> **C2 -> Group server**
+>
+> **POST: /join-group**
 >```
-{
-    "request": "JOIN", 
+{ 
+    "group_uuid": "G1", # not necessary but makes group servers that serve multiple groups possible.
     "user": "C2",
-    "secret_code": "1234",
-    "invite_signature": "{C2, 1234}!C2"
+    "public_decryption_key": "D2", # does the group server need this?
+    "secret_code": "1234", 
+    "invite_signature": "{C2, D2, 1234}!C2" # is signing the secret code useful?
 }
+# Notes: 
 ```
-> Sent from C2 to group server.
-> [Response](#group-join-response)
+> **Response: 200 OK**
+>
+```
+{
+    "group_uuid": "G1",
+    "inviter": "C1",
+    "inviter_signature": "{G1, C1, C2, c2@y.com}!C1"
+    "user": "C2",
+    "public_decryption_key": "D2",
+    "invite_email": "c2@y.com",
+    "group_server_signature": {G1, C1, inviter_sig, C2, D2, c2@y.com}!G # proves that the user existed on the group server.
+}
+# Notes: C2 can prove both that C1 invited him and that G accepted him into the group.
+```
+
+### Possible errors
+- 400 Bad request: Wrong format or one or more C1 in G1 or C2 in G1 do not exist
+- 401 Unauthorized: Signature verification failed
+- 403 Forbidden: The secret code is incorrect
 
 
 ## MAIN SERVER JOIN
