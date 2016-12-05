@@ -54,7 +54,7 @@ User C2 has a secret code for an invite to G1 from C1.
 { 
     "group_uuid": "G1", # not necessary but makes group servers that serve multiple groups possible.
     "user": "C2",
-    "public_decryption_key": "D2", # does the group server need this?
+    "decryption_key": "D2", # does the group server need this?
     "secret_code": "1234", 
     "invite_signature": "{C2, D2, 1234}!C2" # is signing the secret code useful?
 }
@@ -68,7 +68,7 @@ User C2 has a secret code for an invite to G1 from C1.
     "inviter": "C1",
     "inviter_signature": "{G1, C1, C2, c2@y.com}!C1"
     "user": "C2",
-    "public_decryption_key": "D2",
+    "decryption_key": "D2",
     "invite_email": "c2@y.com",
     "group_server_signature": {G1, C1, inviter_sig, C2, D2, c2@y.com}!G # proves that the user existed on the group server.
 }
@@ -91,7 +91,7 @@ JOIN request sent by C2 to the main server (via the proxy server) after the grou
 { 
     "group_uuid": "G1", 
     "user": "C2",
-    "public_decription_key": "D2",
+    "decription_key": "D2",
     "signature": "{G1, C2, D2}!C2" # proves the decrypt key D2 is owned by C2
 }
 # Notes: 
@@ -102,7 +102,7 @@ JOIN request sent by C2 to the main server (via the proxy server) after the grou
 {
     "group_uuid": "G1",
     "user": "C2"
-    "public_decription_key": "D2",
+    "decription_key": "D2",
     "main_server_signature": "{G1, C2, D2}!M"
 }
 ```
@@ -110,21 +110,45 @@ JOIN request sent by C2 to the main server (via the proxy server) after the grou
 ### Possible errors
 - 400 Bad request: Wrong format or one or more C1 in G1 or C2 in G1 do not exist
 - 401 Unauthorized: Signature verification failed
-- 403 Forbidden: The secret code is incorrect
 - 409 Conflict: C2 already exists in G1 
 
 
 ## CONFIRM JOIN
-User C2 received a correct response from the group server after a JOIN request and answer to confirm he wants to join
+User C2 received a correct response from the main server after a JOIN request and wants to confirm he is sucessfuly registerd in both the group server and the main server.
+
+> **C2 -> Group server**
+>
+> **POST: /confirm-join**
 >```
-{
-    "request": "CONFIRM JOIN",
+{ 
+    "group_uuid": "G1",
+    "inviter": "C1",
     "user": "C2",
-    "signature": "{C1, C2, c2@y.com}!C2"
+    "decryption_key": "D2",
+    "invite_email": "c2@y.com",
+    "inviter_signature": "{G1, C1, C2, c2@y.com}!C1",
+    "group_server_signature": "{G1, C1, inviter_sig, C2, D2, c2@y.com}!G",
+    "signature": "{group_server_signature}!C2"
 }
+# Notes: 
 ```
-> Sent from C2 to the group server.
-> [Response](#group-join-response)
+> **Response: 200 OK**
+>
+```
+{
+    "group_uuid": "G1",
+    "user": "C2",
+    "decryption_key": "D2"
+}
+# Notes: Not sure if it's worth it for the group server to sign that he accepted the confirmation
+```
+
+### Possible errors
+- 400 Bad request: Wrong format or one or more C1 in G1 or C2 in G1 do not exist
+- 401 Unauthorized: Signature verification failed
+- 403 Forbidden: Can't confirm a join for another user
+- 409 Conflict: C2 already confirmed
+
 
 ## ISSUE UOMe
 User C1 issues UOMe to C2 in group G1.
