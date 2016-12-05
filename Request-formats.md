@@ -1,7 +1,7 @@
 # Requests
 
 - [GROUP INVITE](#group-invite)
-- [GROUP JOIN](#group-join)
+- [GROUP JOIN](#group-server-join)
 - [MAIN SERVER JOIN](#main-server-join)
 - [CONFIRM JOIN](#confirm-join)
 - [ISSUE UOMe](#issue-uome)
@@ -44,7 +44,7 @@ Users C1 invites user C2 to G1 (group 1).
 - 403 Forbidden: User isn't in the group, can't invite
 
 
-## GROUP JOIN
+## GROUP SERVER JOIN
 User C2 has a secret code for an invite to G1 from C1.
 
 > **C2 -> Group server**
@@ -60,7 +60,7 @@ User C2 has a secret code for an invite to G1 from C1.
 }
 # Notes: 
 ```
-> **Response: 200 OK**
+> **Response: 201 Created**
 >
 ```
 {
@@ -79,19 +79,40 @@ User C2 has a secret code for an invite to G1 from C1.
 - 400 Bad request: Wrong format or one or more C1 in G1 or C2 in G1 do not exist
 - 401 Unauthorized: Signature verification failed
 - 403 Forbidden: The secret code is incorrect
-
+- 409 Conflict: C2 already exists in G1 
 
 ## MAIN SERVER JOIN
 JOIN request sent by C2 to the main server (via the proxy server) after the group server accepts it's registration.
+
+> **C2 -> Proxy server -> Main server**
+>
+> **POST: /join-group**
 >```
+{ 
+    "group_uuid": "G1", 
+    "user": "C2",
+    "public_decription_key": "D2",
+    "signature": "{G1, C2, D2}!C2" # proves the decrypt key D2 is owned by C2
+}
+# Notes: 
+```
+> **Response: 201 Created**
+>
+```
 {
-    "group_uuid": "G1"
-    "request": "JOIN", 
+    "group_uuid": "G1",
     "user": "C2"
+    "public_decription_key": "D2",
+    "main_server_signature": "{G1, C2, D2}!M"
 }
 ```
-> Sent from C2 to the proxy server, which forwards it to the main server.
-> [Response](#main-server-join-response)
+
+### Possible errors
+- 400 Bad request: Wrong format or one or more C1 in G1 or C2 in G1 do not exist
+- 401 Unauthorized: Signature verification failed
+- 403 Forbidden: The secret code is incorrect
+- 409 Conflict: C2 already exists in G1 
+
 
 ## CONFIRM JOIN
 User C2 received a correct response from the group server after a JOIN request and answer to confirm he wants to join
