@@ -311,6 +311,9 @@ E:{
 
 ## CHECK TOTALS
 User C1 checks his simplified debts for group G1.
+> **C1 -> Proxy server -> Main server**
+>
+> **POST: /check-totals**
 >```
 E:{
     "group_uuid": "G1",
@@ -320,14 +323,12 @@ E:{
     "signature": "{C1, 1234}!C1"
 }
 ```
-> **Response: **
+> **Response: 200 OK**
 >
-> Sent from C1 to the proxy server, which forwards it to the main server.
-> [Response](#check-totals-response)
 ```
 E:{
-    "response": "TOTALS",
     "group_uuid": "G1",
+    "response": "TOTALS",
     "entries": [
         {
             "other_user": "C2",
@@ -336,6 +337,10 @@ E:{
     ]
 }
 ```
+### Possible errors
+- 400 Bad request: Wrong format or one or more of G1 or C1 in G1 do not exist
+- 401 Unauthorized: Signature verification failed
+- 403 Forbidden: User is not permitted to do this
 
 # Group server responses
 
