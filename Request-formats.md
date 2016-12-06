@@ -15,9 +15,6 @@
 ## REGISTER GROUP
 TODO
 
-## GET GROUP INFO
-TODO
-
 ## GROUP INVITE
 Users C1 invites user C2 to G1 (group 1). 
 > **C1 -> Group server**
@@ -51,6 +48,9 @@ Users C1 invites user C2 to G1 (group 1).
 - 401 Unauthorized: Signature verification failed
 - 403 Forbidden: User isn't in the group, can't invite
 
+
+## GET GROUP INFO
+TODO
 
 ## GROUP SERVER JOIN
 User C2 has a secret code for an invite to G1 from C1.
