@@ -8,13 +8,19 @@ from utils.requests.connection import connect
 # we create a connection by calling the connect method and providing the URL
 # of the server that we want to connect to
 with connect(self.register_server_url) as connection:
-  request = InviteRequest.signed(
-                inviter=self,
-                invitee_id=invitee_id.encode(),
-                invitee_email=invitee_email,
-            )
 
-            logger.debug("Sending 'invite' request for user id='%s' "
-                         "email='%s'" % (invitee_id, invitee_email))
-            connection.request(request)
+  # here we create an invite request
+  # note that we do not use the Invite Request initializer
+  # instead we used the factory method 'signed()'
+  # this allows us to abstract what parameters of the request are signed and what 
+  # keys are used for signing - this might be very useful if we later want to change the signatures 
+  request = InviteRequest.signed(
+     inviter=self,
+     invitee_id=invitee_id.encode(),
+     invitee_email=invitee_email,
+  )
+
+  # once we have a signed request object we can make the request using the "request()" method
+  connection.request(request)
+
 ```
