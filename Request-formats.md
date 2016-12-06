@@ -297,7 +297,10 @@ E:{
 > [Response](#pending-uomes-response)
 
 ## ACCEPT UOMe
-User C2 accepts UOMe #1234 with C2
+User C2 accepts UOMe #1234 with C1
+> **C2 -> Proxy server -> Main server**
+>
+> **POST: /accept-uome**
 >```
 E:{
     "request": "ACCEPT",
@@ -306,8 +309,13 @@ E:{
     "signature": "{C2, #1234}!C2"
 }
 ```
-> Sent from C2 to the proxy server, which forwards it to the main server.
-> [Response](#accept-uome-response)
+> **Response: 202 ACCEPTED**
+>
+```
+TODO
+```
+### Possible errors
+TODO
 
 ## CHECK TOTALS
 User C1 checks his simplified debts for group G1.
