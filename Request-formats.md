@@ -15,9 +15,9 @@
 ## REGISTER GROUP
 THIS REQUEST PROBABLY WON'T BE IMPLEMENTED FOR THE COURSE, SINCE IT'S NOT STRICTLY NECESSARY.
 
-Group server owner C0 registers the group server and proxy with the Main server.
+_**It lets group servers change addresses without notifying the users and also provides the possibility for easy to use web clients in the future (although a web client brings with it the need to trust the main server not to send malicious code to the browser)**_
 
-_**This lets group servers change addresses without notifying the users and also provides the possibility for easy to use web clients in the future (although a web client brings with it the need to trust the main server not to send malicious code to the browser)**_
+Group server owner C0 registers the group server and proxy with the Main server.
 
 > **Groupt server -> Main server**
 >
@@ -89,9 +89,9 @@ Users C1 invites user C2 to G1 (group 1).
 ## GET GROUP INFO
 THIS REQUEST PROBABLY WON'T BE IMPLEMENTED FOR THE COURSE, SINCE IT'S NOT STRICTLY NECESSARY.
 
-C2 goes to the main server to get the relevant information about the group.
+_**It lets group servers change addresses without notifying the users and also provides the possibility for easy to use web clients in the future (although a web client brings with it the need to trust the main server not to send malicious code to the browser)**_
 
-_**This lets group servers change addresses without notifying the users and also provides the possibility for easy to use web clients in the future (although a web client brings with it the need to trust the main server not to send malicious code to the browser)**_
+C2 goes to the main server to get the relevant information about the group.
 
 > **Group server -> Main server**
 >
