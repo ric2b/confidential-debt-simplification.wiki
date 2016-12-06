@@ -1,6 +1,8 @@
 # Requests
 
+- [REGISTER GROUP](#register-group)
 - [GROUP INVITE](#group-invite)
+- [GET GROUP INFO](#get-group-info)
 - [GROUP JOIN](#group-server-join)
 - [MAIN SERVER JOIN](#main-server-join)
 - [CONFIRM JOIN](#confirm-join)
@@ -9,6 +11,12 @@
 - [PENDING UOMes](#pending-uomes)
 - [ACCEPT UOMe](#accept-uome)
 - [CHECK TOTALS](#check-totals)
+
+## REGISTER GROUP
+TODO
+
+## GET GROUP INFO
+TODO
 
 ## GROUP INVITE
 Users C1 invites user C2 to G1 (group 1). 
