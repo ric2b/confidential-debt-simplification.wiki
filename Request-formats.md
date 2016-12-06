@@ -13,7 +13,10 @@
 - [CHECK TOTALS](#check-totals)
 
 ## REGISTER GROUP
+THIS PROBABLY WON'T BE IMPLEMENTED FOR THE COURSE, SINCE IT'S NOT STRICTLY NECESSARY.
+
 Group server owner C0 registers the group server and proxy with the Main server.
+
 > **Groupt server -> Main server**
 >
 > **POST: /register-group**
@@ -47,7 +50,8 @@ Group server owner C0 registers the group server and proxy with the Main server.
 
 
 ## GROUP INVITE
-Users C1 invites user C2 to G1 (group 1). 
+Users C1 invites user C2 to G1 (group 1).
+ 
 > **C1 -> Group server**
 >
 > **POST: /invite-user**
@@ -81,7 +85,42 @@ Users C1 invites user C2 to G1 (group 1).
 
 
 ## GET GROUP INFO
-TODO
+THIS PROBABLY WON'T BE IMPLEMENTED FOR THE COURSE, SINCE IT'S NOT STRICTLY NECESSARY.
+
+C2 goes to the main server to get the relevant information about the group.
+This allows clients 
+
+> **Group server -> Main server**
+>
+> **POST: /register-group**
+>```
+{
+    "group_name": "MyGroup",  
+    "owner": "C0",               # The signing public key of the owner
+    "group_address": "mygroup.com",
+    "proxy_address": "mygroup.com/proxy",
+    "owner_signature": "{MyGroup, C0, group_address, proxy_address,}!C0"
+}
+# Notes: 
+```
+> **Response: 201 Created**
+>
+```
+{
+    "group_uuid": "G1",
+    "group_name": "MyGroup",  
+    "owner": "C0",
+    "group_address": "mygroup.com",
+    "proxy_address": "mygroup.com/proxy",
+    "main_signature": "{G1, MyGroup, C0, group_address, proxy_address,}!M"}  # proves the main server received the correct group information.
+}
+# Notes: A way to securely update server addresses should be possible but it's not in the scope of this project
+```
+
+### Possible errors
+- 400 Bad request: Wrong format
+- 401 Unauthorized: Signature verification failed
+
 
 ## GROUP SERVER JOIN
 User C2 has a secret code for an invite to G1 from C1.
