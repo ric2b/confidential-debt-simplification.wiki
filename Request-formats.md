@@ -13,7 +13,38 @@
 - [CHECK TOTALS](#check-totals)
 
 ## REGISTER GROUP
-TODO
+Group server owner C0 registers the group server and proxy with the Main server.
+> **Groupt server -> Main server**
+>
+> **POST: /register-group**
+>```
+{
+    "group_name": "MyGroup",  
+    "owner": "C0",               # The signing public key of the owner
+    "group_address": "mygroup.com",
+    "proxy_address": "mygroup.com/proxy",
+    "owner_signature": "{MyGroup, C0, group_address, proxy_address,}!C0"
+}
+# Notes: 
+```
+> **Response: 201 Created**
+>
+```
+{
+    "group_uuid": "G1",
+    "group_name": "MyGroup",  
+    "owner": "C0",
+    "group_address": "mygroup.com",
+    "proxy_address": "mygroup.com/proxy",
+    "main_signature": "{G1, MyGroup, C0, group_address, proxy_address,}!M"}  # proves the main server received the correct group information.
+}
+# Notes: A way to securely update server addresses should be possible but it's not in the scope of this project
+```
+
+### Possible errors
+- 400 Bad request: Wrong format
+- 401 Unauthorized: Signature verification failed
+
 
 ## GROUP INVITE
 Users C1 invites user C2 to G1 (group 1). 
