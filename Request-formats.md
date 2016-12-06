@@ -320,9 +320,22 @@ E:{
     "signature": "{C1, 1234}!C1"
 }
 ```
+> **Response: **
+>
 > Sent from C1 to the proxy server, which forwards it to the main server.
 > [Response](#check-totals-response)
-
+```
+E:{
+    "response": "TOTALS",
+    "group_uuid": "G1",
+    "entries": [
+        {
+            "other_user": "C2",
+            "amount": "1000"
+        },
+    ]
+}
+```
 
 # Group server responses
 
