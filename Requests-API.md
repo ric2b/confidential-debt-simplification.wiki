@@ -64,3 +64,52 @@ with connect(self.register_server_url) as connection:
   print(response.register_server_signature)
 
 ```
+
+We presented an example from a client point of view. However, the same 
+principles apply for the server side. Lets look at an example.
+
+# Receiving a request and responding back to the client
+
+```
+# Once a request is received we can use the load_request() method
+# from the requests API to convert request body into a request object
+request = Request.load_request(request_body, JoinRequest)
+
+# We now have a Join Request object
+# As with the response, we can use the verify method to check the 
+# signatures. Note that we require a verifier object to verify the 
+# requests. In this example we assume we have the public key encoded
+# in bytes format (base64) and use the factory method from_encoded_key()
+# to create the required verifier
+try:
+   request.verify(Verifier.from_encoded_key(b"keyadbasdbk"))
+except InvalidSignature:
+   # An InvalidSignature exception is raised if any of the signatures
+   # in the request does not verify.
+   # Here we ignore the error, however, this SHOULD NOT be ignored!!
+   pass
+
+# Once again, as with the response, we can now access the request
+# parameters using python properties
+print(request.user)
+
+# ...
+# handle the request
+# ...
+
+# Once the request is handled we can responde to the client using the
+# build() method
+response = JoinResponse.build(
+   main_server_signature=b"asdjasdbaskdj",
+   inviter_signature=b"kjsadsjdjkasbdk",
+   register_server_signature=b"ldksakdlnsaldn",
+)
+
+# A response can be converted into bytes to send in a HTTP response
+# by accessing the 'body' parameter of the response
+return HTTPResponse(response.body)
+
+```
+
+# To be documented
+Examples on how to create new requests/responses or edit the paramters of the current requests/responses
