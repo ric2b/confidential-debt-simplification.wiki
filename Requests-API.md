@@ -9,7 +9,7 @@ implementation are omitted. Please refer to the code documentation for more deta
 For this example we use a client to make a request. However, the client 
 can be replaced by any class implementing the 'Signer' interface.
 
-```
+```python
 from utils.requests.connection import connect
 
 # We create a connection by calling the connect method and providing 
@@ -70,7 +70,7 @@ principles apply for the server side. Lets look at an example.
 
 # Receiving a request and responding back to the client
 
-```
+```python
 # Once a request is received we can use the load_request() method
 # from the requests API to convert request body into a request object
 request = Request.load_request(request_body, JoinRequest)
