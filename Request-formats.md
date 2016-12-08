@@ -137,7 +137,7 @@ User C2 has a secret code for an invite to G1 from C1.
     "user": "C2",
     "decryption_key": "D2", # does the group server need this?
     "secret_code": "1234", 
-    "invite_signature": "{C2, D2, 1234}!C2" # is signing the secret code useful?
+    "invite_signature": "{G1, C2, D2, 1234}!C2" # is signing the secret code useful?
 }
 # Notes: 
 ```
