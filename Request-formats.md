@@ -11,6 +11,7 @@
 - [PENDING UOMes](#pending-uomes)
 - [ACCEPT UOMe](#accept-uome)
 - [CHECK TOTALS](#check-totals)
+- [GET EMAIL-KEYS MAP](#email-key-map)
 
 ## REGISTER GROUP
 THIS REQUEST PROBABLY WON'T BE IMPLEMENTED FOR THE COURSE, SINCE IT'S NOT STRICTLY NECESSARY.
@@ -344,6 +345,38 @@ E:{
         {
             "other_user": "C2",
             "amount": "1000"
+        },
+    ]
+}
+```
+### Possible errors
+- 400 Bad request: Wrong format or one or more of G1 or C1 in G1 do not exist
+- 401 Unauthorized: Signature verification failed
+- 403 Forbidden: User is not permitted to do this
+
+## GET EMAIL-KEY MAP 
+User C1 asks the group server for the email-key mapping of its own group (G1).
+> **C1 -> Group server**
+>
+> **POST: /email-key-map**
+>```
+{
+    "group_uuid": "G1",
+    "user": "C1",
+    "salt": "1234",
+    "signature": "{C1, 1234}!C1"
+}
+```
+> **Response: 200 OK**
+>
+```
+E:{
+    "group_uuid": "G1",
+    "user": "C1",
+    "entries": [
+        {
+            "other_user_email": "C2_email",
+            "other_user_public_key": "C2_public_key",
         },
     ]
 }
