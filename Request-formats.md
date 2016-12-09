@@ -11,7 +11,7 @@
 - [PENDING UOMes](#pending-uomes)
 - [ACCEPT UOMe](#accept-uome)
 - [CHECK TOTALS](#check-totals)
-- [GET EMAIL-KEYS MAP](#email-key-map)
+- [GET EMAIL-KEYS MAP](#get-email-key-map)
 
 ## REGISTER GROUP
 THIS REQUEST PROBABLY WON'T BE IMPLEMENTED FOR THE COURSE, SINCE IT'S NOT STRICTLY NECESSARY.
