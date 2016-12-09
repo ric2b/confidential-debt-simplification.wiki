@@ -336,7 +336,6 @@ User C1 checks his simplified debts for group G1.
 >```
 E:{
     "group_uuid": "G1",
-    "request": "TOTALS",
     "user": "C1",
     "salt": "1234",
     "signature": "{C1, 1234}!C1"
@@ -347,7 +346,7 @@ E:{
 ```
 E:{
     "group_uuid": "G1",
-    "response": "TOTALS",
+    "user": "C1",
     "entries": [
         {
             "other_user": "C2",
