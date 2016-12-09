@@ -297,7 +297,7 @@ E:{
 > [Response](#pending-uomes-response)
 
 ## ACCEPT UOMe
-User C2 accepts UOMe #1234 with C1
+User C2 accepts UOMe #1234 issued by C1
 > **C2 -> Proxy server -> Main server**
 >
 > **POST: /accept-uome**
@@ -314,10 +314,19 @@ E:{
 > **Response: 202 ACCEPTED**
 >
 ```
-TODO
+E:{
+    "group_uuid": "G1",
+    "loaner": "C1,
+    "user": "C2",
+    "amount": 10,
+    "UOMe": "#1234",
+    "signature": "{G1, C1, C2, 10, #1234}!M"
+}
 ```
 ### Possible errors
-TODO
+- 400 Bad request: Wrong format or one or more of G1, C1 in G1 or C2 do not exist
+- 401 Unauthorized: Signature verification failed
+- 403 Forbidden: User is not permitted to do this
 
 ## CHECK TOTALS
 User C1 checks his simplified debts for group G1.
