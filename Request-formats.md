@@ -311,17 +311,10 @@ E:{
     "signature": "{G1, C1, C2, 10, #1234}!C2"
 }
 ```
-> **Response: 202 ACCEPTED**
+> **Response: 200 OK**
 >
 ```
-E:{
-    "group_uuid": "G1",
-    "loaner": "C1,
-    "user": "C2",
-    "amount": 10,
-    "UOMe": "#1234",
-    "signature": "{G1, C1, C2, 10, #1234}!M"
-}
+Empty HTTP response with 200 code.
 ```
 ### Possible errors
 - 400 Bad request: Wrong format or one or more of G1, C1 in G1 or C2 do not exist
