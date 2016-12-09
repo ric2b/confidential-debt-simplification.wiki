@@ -303,10 +303,12 @@ User C2 accepts UOMe #1234 with C1
 > **POST: /accept-uome**
 >```
 E:{
-    "request": "ACCEPT",
+    "group_uuid": "G1",
+    "loaner": "C1,
     "user": "C2",
+    "amount": 10,
     "UOMe": "#1234",
-    "signature": "{C2, #1234}!C2"
+    "signature": "{G1, C1, C2, 10, #1234}!C2"
 }
 ```
 > **Response: 202 ACCEPTED**
