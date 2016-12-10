@@ -14,7 +14,6 @@
 - [GET EMAIL-KEYS MAP](#get-email-key-map)
 
 ## REGISTER GROUP
-THIS REQUEST PROBABLY WON'T BE IMPLEMENTED FOR THE COURSE, SINCE IT'S NOT STRICTLY NECESSARY.
 
 _**It lets group servers change addresses without notifying the users and also provides the possibility for easy to use web clients in the future (although a web client brings with it the need to trust the main server not to send malicious code to the browser)**_
 
