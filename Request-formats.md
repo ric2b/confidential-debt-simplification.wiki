@@ -135,9 +135,8 @@ User C2 has a secret code for an invite to G1 from C1.
 { 
     "group_uuid": "G1", # not necessary but makes group servers that serve multiple groups possible.
     "user": "C2",
-    "decryption_key": "D2", # does the group server need this?
     "secret_code": "1234", 
-    "invite_signature": "{G1, C2, D2, 1234}!C2" # is signing the secret code useful?
+    "invite_signature": "{G1, C2, 1234}!C2" # is signing the secret code useful?
 }
 # Notes: 
 ```
@@ -149,9 +148,8 @@ User C2 has a secret code for an invite to G1 from C1.
     "inviter": "C1",
     "inviter_signature": "{G1, C1, C2, c2@y.com}!C1"
     "user": "C2",
-    "decryption_key": "D2",
     "invite_email": "c2@y.com",
-    "group_server_signature": {G1, C1, inviter_sig, C2, D2, c2@y.com}!G # proves that the user existed on the group server.
+    "group_server_signature": {G1, C1, inviter_sig, C2, c2@y.com}!G # proves that the user existed on the group server.
 }
 # Notes: C2 can prove both that C1 invited him and that G accepted him into the group.
 ```
@@ -172,8 +170,7 @@ JOIN request sent by C2 to the main server (via the proxy server) after the grou
 { 
     "group_uuid": "G1", 
     "user": "C2",
-    "decription_key": "D2",
-    "signature": "{G1, C2, D2}!C2" # proves the decrypt key D2 is owned by C2
+    "signature": "{G1, C2}!C2" # proves the decrypt key D2 is owned by C2
 }
 # Notes: 
 ```
@@ -183,8 +180,7 @@ JOIN request sent by C2 to the main server (via the proxy server) after the grou
 {
     "group_uuid": "G1",
     "user": "C2"
-    "decription_key": "D2",
-    "main_server_signature": "{G1, C2, D2}!M"
+    "main_server_signature": "{G1, C2}!M"
 }
 ```
 
@@ -205,10 +201,9 @@ User C2 received a correct response from the main server after a JOIN request an
     "group_uuid": "G1",
     "inviter": "C1",
     "user": "C2",
-    "decryption_key": "D2",
     "invite_email": "c2@y.com",
     "inviter_signature": "{G1, C1, C2, c2@y.com}!C1",
-    "group_server_signature": "{G1, C1, inviter_sig, C2, D2, c2@y.com}!G",
+    "group_server_signature": "{G1, C1, inviter_sig, C2, c2@y.com}!G",
     "signature": "{group_server_signature}!C2"
 }
 # Notes: 
@@ -219,7 +214,6 @@ User C2 received a correct response from the main server after a JOIN request an
 {
     "group_uuid": "G1",
     "user": "C2",
-    "decryption_key": "D2"
 }
 # Notes: Not sure if it's worth it for the group server to sign that he accepted the confirmation
 ```
@@ -330,8 +324,8 @@ User C1 checks his simplified debts for group G1.
 E:{
     "group_uuid": "G1",
     "user": "C1",
-    "salt": "1234",
-    "signature": "{C1, 1234}!C1"
+    "request_type": "check-totals",
+    "signature": "{C1, "check-totals"}!C1"
 }
 ```
 > **Response: 200 OK**
@@ -362,8 +356,8 @@ User C1 asks the group server for the email-key mapping of its own group (G1).
 {
     "group_uuid": "G1",
     "user": "C1",
-    "salt": "1234",
-    "signature": "{C1, 1234}!C1"
+    "request_type": "email-key-map",
+    "signature": "{C1, "email-key-map"}!C1"
 }
 ```
 > **Response: 200 OK**
