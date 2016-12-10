@@ -15,7 +15,7 @@
 
 ## REGISTER GROUP
 
-_**It lets group servers change addresses without notifying the users and also provides the possibility for easy to use web clients in the future (although a web client brings with it the need to trust the main server not to send malicious code to the browser)**_
+_**This won't be done for the course, but including server addresses lets group servers change addresses without notifying the users and also provides the possibility for easy to use web clients in the future (although a web client brings with it the need to trust the main server not to send malicious code to the browser)**_
 
 Group server owner C0 registers the group server and proxy with the Main server.
 
