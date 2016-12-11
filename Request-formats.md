@@ -170,7 +170,8 @@ JOIN request sent by C2 to the main server (via the proxy server) after the grou
 { 
     "group_uuid": "G1", 
     "user": "C2",
-    "signature": "{G1, C2}!C2"
+    "signature": "{G1, C2}!C2",
+    "group_server_signature": "{G1, C2}!G" # A signature from the group server to allow the user to join on the main server
 }
 # Notes: 
 ```
