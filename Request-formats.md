@@ -71,10 +71,6 @@ Users C1 invites user C2 to G1 (group 1).
 >
 ```
 {
-    "group_uuid": "G1",
-    "user": "C1",
-    "invitee": "C2",
-    "invite_email": "c2@y.com",
     "group_server_signature": {G1, C1, C2, c2@y.com}!G
 }
 # Notes: An invitation e-mail with a secret code is sent to c2@y.com
@@ -144,11 +140,7 @@ User C2 has a secret code for an invite to G1 from C1.
 >
 ```
 {
-    "group_uuid": "G1",
-    "inviter": "C1",
     "inviter_signature": "{G1, C1, C2, c2@y.com}!C1"
-    "user": "C2",
-    "invite_email": "c2@y.com",
     "group_server_signature": {G1, C1, inviter_sig, C2, c2@y.com}!G # proves that the user existed on the group server.
 }
 # Notes: C2 can prove both that C1 invited him and that G accepted him into the group.
