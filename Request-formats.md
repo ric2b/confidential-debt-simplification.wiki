@@ -229,7 +229,7 @@ User C1 issues UOMe to C2 in group G1.
 >
 > **POST: /issue-uome**
 >```
-E:{
+{
     "group_uuid": "G1",       # because the main server handles multiple different groups
     "user": "C1",             # users are identified by their public signing keys
     "borrower": "C2",
@@ -242,7 +242,7 @@ E:{
 ```
 > **Response: 201 Created**
 ```
-E:{
+{
     "uome_uuid": "#1234",
     "signature": "{#1234, G1, C1, C2, 1000, reason}!M"
 }
@@ -257,12 +257,11 @@ E:{
 ## CANCEL UOMe
 User C1 cancels UOMe #1234 for group G1 with C2.
 >```
-E:{
+{
     "group_uome": "G1",
-    "request": "CANCEL",
     "user": "C1",
     "UOMe": "#1234",
-    "signature": "{C1, #1234}!C1"
+    "signature": "{G1, C1, #1234}!C1"
 }
 ```
 > Sent from C1 to the proxy server, which forwards it to the main server.
@@ -271,11 +270,10 @@ E:{
 ## PENDING UOMes
 User C2 checks his pending UOMe's for group G1.
 >```
-E:{
+{
     "group_uuid": "G1",
-    "request": "PENDING",
     "user": "C2",
-    "signature": "{C2, 1234}!C2"
+    "signature": "{G1, C2, "PENDING"}!C2"
 }
 ```
 > Sent from C2 to the proxy server, which forwards it to the main server.
@@ -287,7 +285,7 @@ User C2 accepts UOMe #1234 issued by C1
 >
 > **POST: /accept-uome**
 >```
-E:{
+{
     "group_uuid": "G1",
     "loaner": "C1,
     "user": "C2",
@@ -312,25 +310,18 @@ User C1 checks his simplified debts for group G1.
 >
 > **POST: /check-totals**
 >```
-E:{
+{
     "group_uuid": "G1",
     "user": "C1",
-    "request_type": "check-totals",
-    "signature": "{C1, "check-totals"}!C1"
+    "signature": "{G1, C1, "check-totals"}!C1"
 }
 ```
 > **Response: 200 OK**
 >
 ```
-E:{
-    "group_uuid": "G1",
-    "user": "C1",
-    "entries": [
-        {
-            "other_user": "C2",
-            "amount": "1000"
-        },
-    ]
+{
+    "C2": "1000",
+    ...
 }
 ```
 ### Possible errors
@@ -354,111 +345,12 @@ User C1 asks the group server for the email-key mapping of its own group (G1).
 > **Response: 200 OK**
 >
 ```
-E:{
-    "group_uuid": "G1",
-    "user": "C1",
-    "entries": [
-        {
-            "other_user_email": "C2_email",
-            "other_user_public_key": "C2_public_key",
-        },
-    ]
+{
+    "C2": "C.y@m.com",
+    ...
 }
 ```
 ### Possible errors
 - 400 Bad request: Wrong format or one or more of G1 or C1 in G1 do not exist
 - 401 Unauthorized: Signature verification failed
 - 403 Forbidden: User is not permitted to do this
-
-# Group server responses
-
-- [GENERIC ACK](#group-server-generic-ack-response)
-- [GROUP JOIN](#group-join-response)
-
-## GROUP SERVER GENERIC ACK RESPONSE
-Response sent when there is nothing to respond :-p
-Empty HTTP response with 200 code
-
-
-## GROUP JOIN RESPONSE
-Response to a JOIN request from user C2 invited by C1 for group G1.
-```
-{
-    "response": "JOIN",
-    "group_uuid": "G1",
-    "main_server_signature": "{C2}!M",
-    "inviter_signature": {C1, C2, c2@y.com}!C1,
-    "register_server_signature": {C1, C2, c2@y.com}!C1
-}
-```
-
-
-# Main server responses
-
-- [GENERIC ACK](#main-server-generic-ack-response)
-- [MAIN SERVER JOIN](#main-server-join-response)
-- [ISSUE UOMe](#issue-uome-response)
-- [CANCEL UOMe](#cancel-uome-response)
-- [PENDING UOMes](#pending-uomes-response)
-- [ACCEPT UOMe](#accept-uome-response)
-- [CHECK TOTALS](#check-totals-response)
-
-
-## MAIN SERVER GENERIC ACK RESPONSE
-Response sent when there is nothing to respond :-p
-Empty HTTP response with 200 code
-
-## MAIN SERVER JOIN RESPONSE
-JOIN response from the main server
-Response to a JOIN request from user C1 to group G1.
-```
-{
-    "response": "JOIN",
-    "group_uuid": "G1",
-    "main_server_signature": "{C1}!M"
-}
-```
-
-## ISSUE UOMe RESPONSE
-Response to UOMe request from user C1 with the UOMe ID #1234 from group G1.
-```
-E:{
-    "response": "UOMe",
-    "group_uuid": "G1",
-    "UOMe": "#1234
-}
-```
-
-## PENDING UOMes RESPONSE
-Response to PENDING request from user C1 for group G1.
-```
-E:{
-    "response": "PENDING",
-    "group_uuid": "G1",
-    "entries": [
-        {
-            "id": "#1234",
-            "loaner": "C2",
-            "borrower": "C1",
-            "amount": "1000",
-            "salt": "1234",
-            "loaner_signature": "{C2, C1, 1000, 1234}!C2"
-        },
-    ]
-}
-```
-
-## CHECK TOTALS RESPONSE
-Response to TOTALS request from user C1 for group G1.
-```
-E:{
-    "response": "TOTALS",
-    "group_uuid": "G1",
-    "entries": [
-        {
-            "other_user": "C2",
-            "amount": "1000"
-        },
-    ]
-}
-```
