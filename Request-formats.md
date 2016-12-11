@@ -200,11 +200,7 @@ User C2 received a correct response from the main server after a JOIN request an
 >```
 { 
     "group_uuid": "G1",
-    "inviter": "C1",
     "user": "C2",
-    "invite_email": "c2@y.com",
-    "inviter_signature": "{G1, C1, C2, c2@y.com}!C1",
-    "group_server_signature": "{G1, C1, inviter_sig, C2, c2@y.com}!G",
     "signature": "{group_server_signature}!C2"
 }
 # Notes: 
@@ -248,12 +244,6 @@ E:{
 ```
 E:{
     "uome_uuid": "#1234",
-    "group_uuid": "G1",
-    "user": "C1",
-    "borrower": "C2",
-    "value": 1000,
-    "description": "reason",
-    "salt": k,
     "signature": "{#1234, G1, C1, C2, 1000, reason}!M"
 }
 # Notes: the UOMe data and signature is sent so C1 can prove that uome_uuid has those values
