@@ -1,7 +1,7 @@
 # Requests
 
 - [REGISTER GROUP](#register-group)
-- [GROUP INVITE](#group-invite)
+- [USER INVITE](#user-invite)
 - [GET GROUP INFO](#get-group-info)
 - [GROUP JOIN](#group-server-join)
 - [MAIN SERVER JOIN](#main-server-join)
@@ -47,7 +47,7 @@ Group server owner C0 registers the group server and proxy with the Main server.
 - 401 Unauthorized: Signature verification failed
 
 
-## GROUP INVITE
+## USER INVITE
 Users C1 invites user C2 to G1 (group 1).
  
 > **C1 -> Group server**
