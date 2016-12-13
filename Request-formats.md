@@ -56,7 +56,7 @@ Users C1 invites user C2 to G1 (group 1).
 >```
 {
     "group_uuid": "G1",  # not necessary but makes group servers that serve multiple groups possible.
-    "user": "C1",
+    "inviter": "C1",
     "invitee": "C2",
     "invite_email": "c2@y.com",
     "inviter_signature": "{G1, C1, C2, c2@y.com}!C1"
