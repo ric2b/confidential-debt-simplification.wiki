@@ -35,8 +35,6 @@ Group server owner C0 registers the group server and proxy with the Main server.
 ```
 {
     "group_uuid": "G1",
-    "group_name": "MyGroup",  
-    "group_key": "C0",
     "main_signature": "{G1, MyGroup, C0}!M"}  # proves the main server received the correct group information.
 }
 # Notes: A way to securely update server addresses should be possible but it's not in the scope of this project
