@@ -126,7 +126,7 @@ User C2 has a secret code for an invite to G1 from C1.
     "group_uuid": "G1", # not necessary but makes group servers that serve multiple groups possible.
     "user": "C2",
     "secret_code": "1234", 
-    "invite_signature": "{G1, C2, 1234}!C2" # is signing the secret code useful?
+    "user_signature": "{G1, C2, 1234}!C2" # is signing the secret code useful?
 }
 # Notes: 
 ```
