@@ -134,6 +134,9 @@ User C2 has a secret code for an invite to G1 from C1.
 >
 ```
 {
+    "inviter": "C1",
+    "user": "C2",
+    "user_email": "c2@y.com",
     "inviter_signature": "{G1, C1, C2, c2@y.com}!C1"
     "group_server_signature": {G1, C1, inviter_sig, C2, c2@y.com}!G # proves that the user existed on the group server.
 }
