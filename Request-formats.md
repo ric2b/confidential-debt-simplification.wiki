@@ -244,28 +244,66 @@ User C1 issues UOMe to C2 in group G1.
 
 ## CANCEL UOMe
 User C1 cancels UOMe #1234 for group G1 with C2.
+
+> **C1 -> Proxy server -> Main server**
+>
+> **POST: /cancel-uome**
 >```
 {
-    "group_uome": "G1",
-    "user": "C1",
-    "UOMe": "#1234",
-    "signature": "{G1, C1, #1234}!C1"
+    "group_uuid": "G1",       # because the main server handles multiple different groups
+    "user": "C1",             # users are identified by their public signing keys
+    "uome_uuid": "#1234",
+    "signature": "{G1, C1, #1234}!C1" 
 }
+# Notes: 
 ```
-> Sent from C1 to the proxy server, which forwards it to the main server.
-> [Response](#main-server-generic-ack-response)
+> **Response: 200 OK**
+```
+{
+    "signature": "{#1234, G1, C1, C2, 1000, reason}!M"
+}
+# Notes: the UOMe data and signature is sent so C1 can prove that the uome with that uuid and data has been deleted
+```
+
+### Possible errors
+- 400 Bad request: Wrong format or one or more of G1, C1 in G1 or C2 in G1 do not exist
+- 401 Unauthorized: Signature verification failed
+- 403 Forbidden: User is not permitted to do this
+- 404 Not Found: The UOMe uuid does not exist.  
 
 ## PENDING UOMes
 User C2 checks his pending UOMe's for group G1.
+
+> **C2 -> Proxy server -> Main server**
+>
+> **POST: /check-pending**
 >```
 {
-    "group_uuid": "G1",
-    "user": "C2",
-    "signature": "{G1, C2, "PENDING"}!C2"
+    "group_uuid": "G1",       # because the main server handles multiple different groups
+    "user": "C1",             # users are identified by their public signing keys
+    "signature": "{G1, C1}!C1" 
 }
+# Notes: 
 ```
-> Sent from C2 to the proxy server, which forwards it to the main server.
-> [Response](#pending-uomes-response)
+> **Response: 200 OK**
+```
+{
+    "uome_list": [
+        {
+            "uome": [G1, C1, C2, value, description, uome_uuid],
+            "uome_signature": "{G1, C1, C2, value, description}!C1"
+        },
+        ...
+    ],    
+    "main_signature": "{G1, C2, uome_list}!M"
+}
+# Notes: The list with the pending UOME's should not be JSON encoded since the whole request already will be 
+```
+
+### Possible errors
+- 400 Bad request: Wrong format or one or more of G1, C1 in G1 or C2 in G1 do not exist
+- 401 Unauthorized: Signature verification failed
+- 403 Forbidden: User is not permitted to do this  
 
 ## ACCEPT UOMe
 User C2 accepts UOMe #1234 issued by C1
