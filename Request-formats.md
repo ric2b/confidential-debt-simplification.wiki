@@ -324,7 +324,7 @@ User C2 accepts UOMe #1234 issued by C1
 >
 ```
 {
-    "signature": "{G1, C1, #1234}!M"
+    "signature": "{G1, C2, #1234}!M"
 }
 ```
 ### Possible errors
