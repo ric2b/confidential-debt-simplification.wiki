@@ -339,15 +339,16 @@ User C1 checks his simplified debts for group G1.
 {
     "group_uuid": "G1",
     "user": "C1",
-    "signature": "{G1, C1, "check-totals"}!C1"
+    "user_signature": "{G1, C1, "check-totals"}!C1"
 }
 ```
 > **Response: 200 OK**
 >
 ```
 {
-    "C2": "1000",
-    ...
+    "user_balance": 100,
+    "suggested_transactions": {"C2": 50, ...},
+    "main_signature": "{G1, C1, 100, suggested_transactions}!M"
 }
 ```
 ### Possible errors
