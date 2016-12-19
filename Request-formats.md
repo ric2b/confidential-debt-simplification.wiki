@@ -323,7 +323,9 @@ User C2 accepts UOMe #1234 issued by C1
 > **Response: 200 OK**
 >
 ```
-Empty HTTP response with 200 code.
+{
+    "signature": "{G1, C1, #1234}!M"
+}
 ```
 ### Possible errors
 - 400 Bad request: Wrong format or one or more of G1, C1 in G1 or C2 do not exist
