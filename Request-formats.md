@@ -224,7 +224,6 @@ User C1 issues UOMe to C2 in group G1.
     "borrower": "C2",
     "value": 1000,           # uome values are **in cents** and **must be positive**
     "description": "reason",   # a textual description of why the UOMe was issued
-    "salt": k,
     "signature": "{G1, C1, C2, 1000, reason}!C1" 
 }
 # Notes: the salt was removed since it serves no purpose in this request.
