@@ -260,7 +260,7 @@ User C1 cancels UOMe #1234 for group G1 with C2.
 > **Response: 200 OK**
 ```
 {
-    "signature": "{G1, C1, C2, 1000, reason, #1234}!M"
+    "signature": "{G1, C1, #1234}!M"
 }
 # Notes: the UOMe data and signature is sent so C1 can prove that the uome with that uuid and data has been deleted
 ```
