@@ -280,8 +280,8 @@ User C2 checks his pending UOMe's for group G1.
 >```
 {
     "group_uuid": "G1",       # because the main server handles multiple different groups
-    "user": "C1",             # users are identified by their public signing keys
-    "signature": "{G1, C1}!C1" 
+    "user": "C2",             # users are identified by their public signing keys
+    "signature": "{G1, C2}!C2" 
 }
 # Notes: 
 ```
