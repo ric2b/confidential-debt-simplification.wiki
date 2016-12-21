@@ -289,24 +289,16 @@ User C2 checks his pending UOMe's for group G1.
 ```
 {
     "issued_by_user": [
-        {
-            # [group_uuid, lender/issuer, borrower, value, description, uome_uuid]
-            "uome": [G1, C2, C3, value, description, uome_uuid],
-            "uome_signature": "{G1, C2, C3, value, description}!C2"
-        },
+        [G1, C2, C3, value, description, uome_signature, uome_uuid],  # [group_uuid, lender/issuer, borrower, ...]
         ...
     ],
     "waiting_for_user": [
-        {
-            # [group_uuid, lender/issuer, borrower, value, description, uome_uuid]
-            "uome": [G1, C1, C2, value, description, uome_uuid],
-            "uome_signature": "{G1, C1, C2, value, description}!C1"
-        },
+        [G1, C1, C2, value, description, uome_signature, uome_uuid],  # [group_uuid, lender/issuer, borrower, ...]
         ...
     ],     
     "main_signature": "{G1, C2, issued_by_user, waiting_for_user}!M"
 }
-# Notes: The list with the pending UOME's should not be JSON encoded since the whole request already will be 
+# Notes: The signatures should sign The lists with pending UOME's should not be JSON encoded since the whole request already will be 
 ```
 
 ### Possible errors
