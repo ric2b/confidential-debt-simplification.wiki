@@ -288,14 +288,21 @@ User C2 checks his pending UOMe's for group G1.
 > **Response: 200 OK**
 ```
 {
-    "uome_list": [
+    "issued_by_user": [
+        {
+            "uome": [G1, C2, C3, value, description, uome_uuid],
+            "uome_signature": "{G1, C2, C3, value, description}!C2"
+        },
+        ...
+    ],
+    "waiting_for_user": [
         {
             "uome": [G1, C1, C2, value, description, uome_uuid],
             "uome_signature": "{G1, C1, C2, value, description}!C1"
         },
         ...
-    ],    
-    "main_signature": "{G1, C2, uome_list}!M"
+    ],     
+    "main_signature": "{G1, C2, issued_by_user, waiting_for_user}!M"
 }
 # Notes: The list with the pending UOME's should not be JSON encoded since the whole request already will be 
 ```
