@@ -290,6 +290,7 @@ User C2 checks his pending UOMe's for group G1.
 {
     "issued_by_user": [
         {
+            # [group_uuid, lender/issuer, borrower, value, description, uome_uuid]
             "uome": [G1, C2, C3, value, description, uome_uuid],
             "uome_signature": "{G1, C2, C3, value, description}!C2"
         },
@@ -297,6 +298,7 @@ User C2 checks his pending UOMe's for group G1.
     ],
     "waiting_for_user": [
         {
+            # [group_uuid, lender/issuer, borrower, value, description, uome_uuid]
             "uome": [G1, C1, C2, value, description, uome_uuid],
             "uome_signature": "{G1, C1, C2, value, description}!C1"
         },
