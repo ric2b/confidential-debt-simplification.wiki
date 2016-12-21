@@ -310,7 +310,6 @@ User C2 checks his pending UOMe's for group G1.
 ### Possible errors
 - 400 Bad request: Wrong format or one or more of G1, C1 in G1 or C2 in G1 do not exist
 - 401 Unauthorized: Signature verification failed
-- 403 Forbidden: User is not permitted to do this  
 
 ## ACCEPT UOMe
 User C2 accepts UOMe #1234 issued by C1
