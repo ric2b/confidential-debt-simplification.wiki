@@ -298,7 +298,7 @@ User C2 checks his pending UOMe's for group G1.
     ],     
     "main_signature": "{G1, C2, issued_by_user, waiting_for_user}!M"
 }
-# Notes: The signatures should sign The lists with pending UOME's should not be JSON encoded since the whole request already will be 
+# Notes: The signatures should sign the json string versions of the lists. The lists themselves should not be JSON encoded since the whole request already will be. 
 ```
 
 ### Possible errors
