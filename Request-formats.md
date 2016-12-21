@@ -276,7 +276,7 @@ User C2 checks his pending UOMe's for group G1.
 
 > **C2 -> Proxy server -> Main server**
 >
-> **POST: /check-pending**
+> **POST: /get-pending-uomes**
 >```
 {
     "group_uuid": "G1",       # because the main server handles multiple different groups
