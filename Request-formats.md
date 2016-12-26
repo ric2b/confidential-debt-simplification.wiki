@@ -336,7 +336,7 @@ User C2 accepts UOMe #1234 issued by C1
 User C1 checks his simplified debts for group G1.
 > **C1 -> Proxy server -> Main server**
 >
-> **POST: /check-totals**
+> **POST: /get-totals**
 >```
 {
     "group_uuid": "G1",
