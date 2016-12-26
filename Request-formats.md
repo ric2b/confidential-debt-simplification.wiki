@@ -71,9 +71,10 @@ Users C1 invites user C2 to G1 (group 1).
 ```
 
 ### Possible errors
-- 400 Bad request: Wrong format or one or more C1 in G1 or C2 in G1 do not exist
+- 400 Bad request: Wrong format or C1 does not exist in G1
 - 401 Unauthorized: Signature verification failed
 - 403 Forbidden: User isn't in the group, can't invite
+- 409 Conflict: User C2 already exists in G1 
 
 
 ## GET GROUP INFO
