@@ -20,5 +20,6 @@ To install:
 
 1. `sudo -H pip3 install mod_wsgi-httpd`
 1. `sudo -H pip3 install mod_wsgi`
+1. Follow the [rest of the instructions](https://modwsgi.readthedocs.io/en/develop/user-guides/quick-installation-guide.html#loading-module-into-apache) on the mod_wsgi documentation
 
 > source: https://modwsgi.readthedocs.io/en/develop/security-issues.html
