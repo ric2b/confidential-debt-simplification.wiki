@@ -20,6 +20,6 @@ To install:
 
 1. `sudo -H pip3 install mod_wsgi-httpd`
 1. `sudo -H pip3 install mod_wsgi`
-1. Follow the [rest of the instructions](https://modwsgi.readthedocs.io/en/develop/user-guides/quick-installation-guide.html#loading-module-into-apache) on the mod_wsgi documentation. (**quick time-saver**: `httpd.conf` doesn't exist on Debian or Ubuntu, instead it's split into several files on `/etc/apache2`)
+1. Follow the [rest of the instructions](https://docs.djangoproject.com/en/1.10/howto/deployment/wsgi/modwsgi/) on the django documentation. (**quick time-saver**: `httpd.conf` doesn't exist on all distributions, see [here](https://wiki.apache.org/httpd/DistrosDefaultLayout) to find out where it is on your distro)
 
 > source: https://modwsgi.readthedocs.io/en/develop/security-issues.html
