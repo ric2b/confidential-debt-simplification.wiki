@@ -5,7 +5,7 @@ It will be supported until December 2017. Version 1.11 will be an LTS version su
 Although Django includes a webserver for development and testing, production should use a more robust server like Apache, via mod_wsgi
 > source: https://docs.djangoproject.com/en/1.10/topics/install/#install-apache-and-mod-wsgi
 
-The mod_wsgi requires Apache 2.0, 2.2 or 2.4 and Python 3.3+ (We used Apache 2.4 and Python 3.5)
+mod_wsgi requires Apache 2.0, 2.2 or 2.4 and Python 3.3+ (We used Apache 2.4 and Python 3.5)
 > source: https://modwsgi.readthedocs.io/en/develop/user-guides/quick-installation-guide.html#apache-requirements
 
 mod_wsgi has security issues prior to version 3.4, so as of writing version 3.5+ should be used.
