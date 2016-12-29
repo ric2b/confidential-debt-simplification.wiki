@@ -10,8 +10,7 @@ mod_wsgi requires Apache 2.0, 2.2 or 2.4 and Python 3.3+ (We used Apache 2.4 and
 To install:
 
 1. Use your package manager to install `apache2`
-1. Use your package manager to install `python3`
-1. Use your package manager to install `python3-pip`
+1. Use your package manager to install `python3` and `python3-pip`
 
 > source: https://modwsgi.readthedocs.io/en/develop/user-guides/quick-installation-guide.html
 
