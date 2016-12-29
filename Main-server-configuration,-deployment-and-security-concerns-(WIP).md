@@ -6,7 +6,7 @@ Although Django includes a webserver for development and testing, production sho
 > source: https://docs.djangoproject.com/en/1.10/topics/install/#install-apache-and-mod-wsgi
 
 mod_wsgi requires Apache 2.0, 2.2 or 2.4 and Python 3.3+ (We used Apache 2.4 and Python 3.5)
-> source: https://modwsgi.readthedocs.io/en/develop/user-guides/quick-installation-guide.html#apache-requirements
+> source: https://modwsgi.readthedocs.io/en/develop/user-guides/quick-installation-guide.html
 
 mod_wsgi has security issues prior to version 3.4, so as of writing version 3.5+ should be used.
 > source: https://modwsgi.readthedocs.io/en/develop/security-issues.html
