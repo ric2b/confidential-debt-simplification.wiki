@@ -1,0 +1,9 @@
+This web-server uses the Python Django framework. We recommend version 1.10, which is the version we developed on.
+It will be supported until December 2017. Version 1.11 will be an LTS version supported until 2020 but it's not available as of writing so we can't guarantee stability.
+> source: https://www.djangoproject.com/download/
+
+Although Django includes a webserver for development and testing, production should use a more robust server like Apache, via mod_wsgi
+> source: https://docs.djangoproject.com/en/1.10/topics/install/#install-apache-and-mod-wsgi
+
+mod_wsgi has security issues prior to version 3.4, so as of writing version 3.5+ should be used.
+> source: https://modwsgi.readthedocs.io/en/develop/security-issues.html
