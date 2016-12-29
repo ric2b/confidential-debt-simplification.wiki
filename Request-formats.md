@@ -313,11 +313,9 @@ User C2 accepts UOMe #1234 issued by C1
 >```
 {
     "group_uuid": "G1",
-    "lender": "C1,
     "user": "C2",
-    "value": 10,
     "uome_uuid": "#1234",
-    "signature": "{G1, C1, C2, 10, #1234}!C2"
+    "signature": "{G1, C2, #1234}!C2"
 }
 ```
 > **Response: 200 OK**
