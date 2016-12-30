@@ -54,10 +54,10 @@ Users C1 invites user C2 to G1 (group 1).
 >```
 {
     "group_uuid": "G1",  # not necessary but makes group servers that serve multiple groups possible.
-    "inviter": "C1",
+    "user": "C1",
     "invitee": "C2",
     "invite_email": "c2@y.com",
-    "inviter_signature": "{G1, C1, C2, c2@y.com}!C1"
+    "user_signature": "{G1, C1, C2, c2@y.com}!C1"
 }
 # Notes: 
 ```
@@ -190,7 +190,7 @@ User C2 received a correct response from the main server after a JOIN request an
 { 
     "group_uuid": "G1",
     "user": "C2",
-    "signature": "{G1, C2, group_server_signature}!C2"
+    "user_signature": "{G1, C2, group_server_signature}!C2"
 }
 # Notes: 
 ```
@@ -207,7 +207,6 @@ User C2 received a correct response from the main server after a JOIN request an
 ### Possible errors
 - 400 Bad request: Wrong format or one or more C1 in G1 or C2 in G1 do not exist
 - 401 Unauthorized: Signature verification failed
-- 403 Forbidden: Can't confirm a join for another user
 - 409 Conflict: C2 already confirmed
 
 
@@ -219,12 +218,12 @@ User C1 issues UOMe to C2 in group G1.
 > **POST: /issue-uome**
 >```
 {
-    "group_uuid": "G1",       # because the main server handles multiple different groups
-    "user": "C1",             # users are identified by their public signing keys
+    "group_uuid": "G1",             # because the main server handles multiple different groups
+    "user": "C1",                   # users are identified by their public signing keys
     "borrower": "C2",
-    "value": 1000,           # uome values are **in cents** and **must be positive**
-    "description": "reason",   # a textual description of why the UOMe was issued
-    "signature": "{G1, C1, C2, 1000, reason}!C1" 
+    "value": 1000,                  # uome values are **in cents** and **must be positive**
+    "description": "reason",        # a textual description of why the UOMe was issued
+    "user_signature": "{G1, C1}!C1" # authentication signature
 }
 # Notes: the salt was removed since it serves no purpose in this request.
 ```
@@ -241,6 +240,34 @@ User C1 issues UOMe to C2 in group G1.
 - 400 Bad request: Wrong format or one or more of G1, C1 in G1 or C2 in G1 do not exist
 - 401 Unauthorized: Signature verification failed
 - 403 Forbidden: User is not permitted to do this
+
+## CONFIRM UOMe
+User C1 confirms issued UOMe to C2 in group G1.
+
+> **C1 -> Proxy server -> Main server**
+>
+> **POST: /issue-uome**
+>```
+{
+    "group_uuid": "G1",
+    "user": "C1",
+    "user_signature": "{G1, C1, C2, 1000, reason, UOMe-ID}!C1" 
+}
+# Notes: the salt was removed since it serves no purpose in this request.
+```
+> **Response: 201 Created**
+```
+{
+    "group_uuid": "G1",
+    "user": "C1"
+}
+```
+
+### Possible errors
+- 400 Bad request: Wrong format
+- 401 Unauthorized: Signature verification failed
+- 404 Not Found: there is no pending UOMe with the given ID
+- 409 Conflict: UOMe ID has already been confirmed
 
 ## CANCEL UOMe
 User C1 cancels UOMe #1234 for group G1 with C2.
