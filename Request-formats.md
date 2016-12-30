@@ -190,7 +190,7 @@ User C2 received a correct response from the main server after a JOIN request an
 { 
     "group_uuid": "G1",
     "user": "C2",
-    "signature": "{group_server_signature}!C2"
+    "signature": "{G1, C2, group_server_signature}!C2"
 }
 # Notes: 
 ```
