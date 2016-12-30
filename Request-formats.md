@@ -7,6 +7,7 @@
 - [MAIN SERVER JOIN](#main-server-join)
 - [CONFIRM JOIN](#confirm-join)
 - [ISSUE UOMe](#issue-uome)
+- [CONFIRM UOMe](#confirm-uome)
 - [CANCEL UOMe](#cancel-uome)
 - [PENDING UOMes](#pending-uomes)
 - [ACCEPT UOMe](#accept-uome)
@@ -246,7 +247,7 @@ User C1 confirms issued UOMe to C2 in group G1.
 
 > **C1 -> Proxy server -> Main server**
 >
-> **POST: /issue-uome**
+> **POST: /confirm-uome**
 >```
 {
     "group_uuid": "G1",
