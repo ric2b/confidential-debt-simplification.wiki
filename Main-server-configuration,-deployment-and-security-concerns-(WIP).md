@@ -9,7 +9,7 @@ mod_wsgi requires Apache 2.0, 2.2 or 2.4 and Python 3.3+ (We used Apache 2.4 and
 
 To install:
 
-1. Use your package manager to install `apache2` and make sure the apache user has permission to access your project files
+1. Use your package manager to install `apache2` and make sure the apache user has permission to access your project files:
   1. chmod 664 ~/myproject/db.sqlite3
   1. chmod 775 ~/myproject
   1. sudo chown :www-data ~/myproject/db.sqlite3
