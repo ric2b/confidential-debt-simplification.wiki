@@ -78,6 +78,7 @@ At the end my `/etc/apache2/sites-available/000-default.conf` looked like this:
 ```
 
 ### Troubleshooting
+- Make sure the project works with `python3 manage.py runserver` first
 - Read the Django guide again :)
 - Make sure that the apache user (www-data) can access the project files and the wsgi.py in your project folder
 - To ensure that your configuration file has the correct syntax, run `sudo apache2ctl configtest`
