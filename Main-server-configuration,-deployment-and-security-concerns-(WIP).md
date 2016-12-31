@@ -72,3 +72,10 @@ At the end my `/etc/apache2/sites-available/000-default.conf` looked like this:
 </VirtualHost>
 # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
 ```
+
+### Troubleshooting
+- Read the Django guide again :)
+- Make sure that the apache user (www-data) can access the project files and the wsgi.py in your project folder
+- To ensure that your configuration file has the correct syntax, run `sudo apache2ctl configtest`
+- If the server responds but you have an error from Apache, check the logs: `/var/log/apache2/error.log`
+- Have you restarted Apache? `sudo systemctl restart apache2`
