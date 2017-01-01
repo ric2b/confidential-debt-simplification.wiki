@@ -252,7 +252,8 @@ User C1 confirms issued UOMe to C2 in group G1.
 {
     "group_uuid": "G1",
     "user": "C1",
-    "user_signature": "{G1, C1, C2, 1000, reason, UOMe-ID}!C1" 
+    "uome_uuid": "#1234",
+    "user_signature": "{G1, C1, C2, 1000, reason, #1234}!C1" 
 }
 # Notes: the salt was removed since it serves no purpose in this request.
 ```
