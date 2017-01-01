@@ -256,7 +256,7 @@ User C1 confirms issued UOMe to C2 in group G1.
 }
 # Notes: the salt was removed since it serves no purpose in this request.
 ```
-> **Response: 201 Created**
+> **Response: 200 OK**
 ```
 {
     "group_uuid": "G1",
