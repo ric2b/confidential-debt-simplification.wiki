@@ -56,11 +56,14 @@ from the project's root folder run `pip3 install .`
 1. Create the database:
   1. `python3 manage.py sqlmigrate main_server_app 0001`
   1. `python3 manage.py migrate`
+
+1. Prepare Django for integration with Apache:
   1. Test the server by running `python3 manage.py runserver`
   1. `python3 manage.py createsuperuser` to create an admin user for you
   1. Open a browser to `127.0.0.1:8000/admin` and add any needed data, like the owner user
+  1. `python3 manage.py collectstatic` to create a static files folder
 
-1. Make sure the apache user group (www-data) has permission to access your project files. Example for the main server:
+1. Make sure the Apache user group (www-data) has permission to access your project files. Example for the main server:
   1. `chmod 664 ~/confidential-debt-simplification/main_server/db.sqlite3`
   1. `chmod 775 ~/confidential-debt-simplification/main_server`
   1. `sudo chown :www-data ~/confidential-debt-simplification/main_server/db.sqlite3`
