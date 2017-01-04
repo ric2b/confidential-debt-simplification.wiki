@@ -32,7 +32,11 @@ Every requirement you try to meet ultimately boils down to one of these three pi
 
 
 ## Protocol
-In order to ensure confidentiality, availability and integrity of the exhanged information and to prevent attacks that could undermine these principles, a security protocol has been implemented. 
+In order to ensure confidentiality, availability and integrity of the exhanged information and to prevent attacks that could undermine these principles, a security protocol has been implemented.
+
+### Used cryptographic protocols
+* **HTTPS:** all the involved communications use HTTPS to encrypt the traffic. In this way we ensure the confidentiality of the exchanged information, preventing man-in-the-middle attacks. HTTPS provides also protection against replay attacks.
+* **RSA:** algorithm used to generate asymmetric key pairs
 
 ### Registration 
 ![Registration Protocol](https://s29.postimg.org/anhqmtcuv/CSC_project_protocol_Invite.png)
@@ -57,7 +61,7 @@ U1 sends a request of registration for user U2 to the group server. U1 includes 
 The group server sends an email to U2 containing all the necessary information to complete the registration:
 * The URL of the proxy server, necessary to communicate with the main server through the proxy server;
 * The group server public key GS, necessary to authenticate group server signatures;
-* A secret code. This shared secret between U2 and the group server is necessary in order to prevent an illegitimate user to spoof U2 identity
+* A secret code. This shared secret between U2 and the group server is necessary to verify the correctness of U2 email address
 
 After the reception of the email the user can effectively proceed with the registration in the main server.
 
