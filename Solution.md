@@ -52,7 +52,7 @@ For simplicity some assumptions are made:
 * U1 knows the public key of U2 and U2 knows the public key of U1
 * U1 knows the email address of U2
 * Both users know MS public key
-* Group server just have one group
+* Group server just have one group (G1)
 
 The registration process, as shown in the above diagram, is divided in three main steps:
 
