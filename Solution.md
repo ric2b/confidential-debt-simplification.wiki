@@ -32,10 +32,10 @@ Every requirement you try to meet ultimately boils down to one of these three pi
 
 
 ## Protocol
-In order to ensure confidentiality, availability and integrity of the exhanged information and to prevent attacks that could undermine these principles, a security protocol has been implemented.
+In order to ensure confidentiality, availability and integrity of the exhanged information and to prevent attacks that could undermine these principles, a security protocol has been implemented. A detailed description will be given below.
 
 ### Used cryptographic protocols
-* **HTTPS:** all the involved communications use HTTPS to encrypt the traffic. In this way we ensure the confidentiality of the exchanged information and we prevent man-in-the-middle attacks. HTTPS provides also protection against replay attacks (TODO: all kind of replay attacks? Should I describe the mechanisms used? Can't find any information) 
+* **HTTPS:** all the involved communications use HTTPS to encrypt the traffic. In this way, confidentiality of the exchanged information is ensured and man-in-the-middle attacks are prevented. HTTPS provides also protection against replay attacks (TODO: all kind of replay attacks? Should I describe the mechanisms used? Can't find any information) 
 * **RSA:** algorithm used to generate asymmetric key pairs of 2048 bits. Asymmetric keys are used for authenticating messages sent by the involved entities by means of signatures. To protect the integrity of the signatures an hashing algorithm (TODO: SHA2?) is used to hash the signed message. 
 
 ### Registration 
@@ -43,20 +43,21 @@ In order to ensure confidentiality, availability and integrity of the exhanged i
 
 
 Involved entities:
-* Group Server (GS)
-* Main Server (MS)
-* User 1 (U1): this user is already registered in the GS and he is part of a certain group G1 and therefore he can invite other users to join the same group. He is identified by his public key C1. U1 will be the inviter.
-* User 2 (U2): this user is not registered and he wants to join group G1. Therefore, U2 will be the invitee. This user is identified by his public key C2. 
+* **Group Server** 
+* **Main Server**
+* **User 1 (U1):** the inviter. This user is already registered in the Group Server and he is part of a certain group G1 and therefore he can invite other users to join the same group. He is identified by his **public key C1**. 
+* **User 2 (U2):**the invitee. This user is not registered and he wants to join group G1. This user is identified by his **public key C2**. 
 
 For simplicity some assumptions are made:
 * U1 knows the public key of U2 and U2 knows the public key of U1
 * U1 knows the email address of U2
 * Both users know MS public key
+* Group server just have one group
 
 The registration process, as shown in the above diagram, is divided in three main steps:
 
 #### INVITE
-U1 sends a request of registration for user U2 to the group server. U1 includes in his request his own identifier (C1), U2 identifier (C2) and U2 email address, along with a signature of all the previous mentioned parameters. The signature is then stored in the group server database. In this way we have an irrefutable proof that U1 effectively invited U2 and therefore must be responsible for the behaviour of that user. This technique is used multiple times in our project in order to guarantee non-repudiation of some performed actions.
+U1 sends a registration request for user U2 to the group server. U1 includes in his request his own identifier (C1), U2 identifier (C2) and U2 email address, along with a signature of all the previous mentioned parameters. The signature is verified by the Group Server by decrypting the signature with C1 and comparing the hash in the signature with the hash of the plain text parameters, thus ensuring both the integrity of the message and U1 identity. This signature is stored in the group server database, in order to keep an irrefutable proof that U1 effectively invited U2 and therefore that he must be responsible for the behaviour of that user. This technique is used multiple times in our project in order to guarantee non-repudiation of some performed actions.
 
 The group server sends an email to U2 containing all the necessary information to complete the registration:
 * The URL of the proxy server, necessary to communicate with the main server through the proxy server;
