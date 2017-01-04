@@ -1,6 +1,6 @@
 > Note: there's a troubleshooting section at the end of the page, so if during the process you run into issues, be sure to check it out
 
-# Installing and configuring the tech stack for the servers
+# Installing the tech stack for the group and main servers
 > By the time you read this, some of the recommended versions might be wrong, be sure to check the sources (time of writing: January 2017)
 
 Both the group server and main server are written in Python with the Django framework. 
