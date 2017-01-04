@@ -82,6 +82,15 @@ The above diagram shows different requests related to UOMEs. The proxy server is
 **_(5)_** the signature sent in _(4)_ is stored in the Main Server database to prove that the user effectively issued the UOME. The UOME is then correctly confirmed and an acknowledgment is sent back to the user as shown in _(6)_
 
 ####PENDING
+User C2 can ask for pending UOMEs by issuing a PENDING request.
 
+**_(7)_** U2 asks for his pending UOMEs. To prove that the request comes from U2 a signature is included.
+
+**_(8)_** The Main Server replies with C2 total balance and all the relevant parameters of the UOME issued by C1. C1 signature is also sent so that C2 can check that the UOME he is receiving was effectively issued by a valid user C1
+
+###ACCEPT UOME
+User C2 confirms the UOME received in PENDING
+
+**_(9)_** C2 signs everything (again, )
 
 ####
