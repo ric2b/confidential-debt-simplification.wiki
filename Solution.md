@@ -61,11 +61,22 @@ A user (group server manager) wants to register a new Group Server and a new Pro
 
 **_(1)_** The user must send to the main server a REGISTER request that includes G1 ID and a signature containing the name of the new group, the IP address of the Proxy Server, the IP address of the Group Server and the new Group Server public key. The Main Server stores in the database the addresses along with the signature as a future proof of the registration request.
 
-###UOMe 
+**_(2)_** The Main Server replies confirming the correct registration
 
-The above diagram shows different requests related to UOMEs:
+###UOMEs 
+
+The above diagram shows different requests related to UOMEs. The proxy server is not showed, but each request must pass through the proxy server first.
 
 ####ISSUE UOME
+
+**_(1)_** U1 sends to the Main Server a request for a UOME containing the group id G1, the loaner id C1, the debtor id C2, the actual debt amount X and a brief description of the UOME. 
+
+**_(2)_** The main server stores these values in the database, but the UOME is not still confirmed.
+
+**_(3)_** The main server replies with the UOME_id and a signature that confirms the correct reception of the request by the main server
+
+####CONFIRM UOME
+
 
 
 ####
