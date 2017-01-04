@@ -32,7 +32,7 @@ Every requirement you try to meet ultimately boils down to one of these three pi
 
 
 ## Protocol
-In order to ensure confidentiality, availability and integrity of the exhanged information and to prevent attacks that could undermine these principles, a security protocol for user registration has been implemented. A detailed description is given below.
+In order to ensure confidentiality, availability and integrity of the exchanged information and to prevent attacks that could undermine these principles, a security protocol for user registration has been implemented. A detailed description is given below.
 
 ### Used cryptographic protocols
 * **HTTPS:** all the involved communications use HTTPS to encrypt the traffic. In this way, confidentiality of the exchanged information is ensured and man-in-the-middle attacks are prevented. HTTPS connection negotiations procedures provide also protection against most of the relevant replay attacks.
@@ -55,6 +55,8 @@ For simplicity some assumptions are made:
 * Group server just have one group (G1)
 
 The registration process, as shown in the above diagram, is divided in three main steps:
+
+> Numbers in italic bold between parenthesis are references to the steps in the diagram
 
 #### INVITE
 **_(2)_** U1 sends a registration request for user U2 to the group server. U1 includes in his request his own identifier (C1), U2 identifier (C2) and U2 email address, along with a signature of all the previous mentioned parameters. The signature is verified by the Group Server by decrypting the signature with C1 and comparing the hash in the signature with the hash of the plain text parameters, thus ensuring both the integrity of the message and U1 identity.
