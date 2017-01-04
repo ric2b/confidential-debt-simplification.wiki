@@ -4,7 +4,7 @@ We found a problem that we believe to be very common, and our goal is to provide
 
 Your information, regardless of whatever it is, is your information and you should have full control of what information you share and with who you share it. We strongly believe that a user should never be forced to trade is privacy for convenience. We designed and engineered Group Bank with this principal in mind, therefore, user privacy and security are a big deal for us.
 
-## 
+## Keeping Information Private
 
 Keeping the information of the users private is one of the main goals of Group Bank. We don't want to have the ability to access the information of the user at any time. However for Group Bank to be able to minimize the number of transactions required to settle the debts within a group it needs to access some of information about the transactions: the amount and the identification of the parties involved. You are probably thinking right now: "but that is almost all of the most relevant and private information regarding a transaction". That is true. We could solve this problem by protecting the users and not providing any identifiable information such as IP addresses or email addresses. However, for the service to work correctly we need to be able to identify who owes money to who and force that person to pay his that. So this solution is no good.
 
