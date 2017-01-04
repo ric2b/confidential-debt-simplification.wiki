@@ -25,13 +25,12 @@ Confidentiality:
 - The Group Bank service may have access to the information
 - the service provider should not be able to identify the people involved in the UOMes, in other words, the UOMes should be private
 	
-- integrity:
-	- the service provider should not be able to change or forge UOMe records
-	- the users should not be able to create fake UOMe records
-	- 
+Integrity:
+- the service provider should not be able to change or forge UOMe records
+- the users should not be able to create fake UOMe records
 
-- availability:
-	- the history of the UOMes should be kept forever
-	- any user should be able to access its history at any time
+Availability:
+- the history of the UOMes should be kept forever
+- any user should be able to access its history at any time
 
 
