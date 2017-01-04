@@ -29,7 +29,9 @@ Every requirement you try to meet ultimately boils down to one of these three pi
 
 ## Structure
 
-
+### Used cryptographic protocols
+* **HTTPS:** all the involved communications use HTTPS to encrypt the traffic. In this way, confidentiality of the exchanged information is ensured and man-in-the-middle attacks are prevented. HTTPS provides also protection against replay attacks (TODO: all kind of replay attacks? Should I describe the mechanisms used? Can't find any information) 
+* **RSA:** algorithm used to generate asymmetric key pairs of 2048 bits. Asymmetric keys are used for authenticating messages sent by the involved entities by means of signatures. To protect the integrity of the signatures an hashing algorithm (TODO: SHA2?) is used to hash the signed message. 
 
 ## Protocol
 In order to ensure confidentiality, availability and integrity of the exhanged information and to prevent attacks that could undermine these principles, a security protocol has been implemented. A detailed description will be given below.
