@@ -123,6 +123,7 @@ At the end my `/etc/apache2/sites-available/000-default.conf` looked like this:
 
 # Enabling HTTPS on Apache
 
+https://docs.djangoproject.com/en/1.10/topics/security/#ssl-https
 
 # Security concerns
 You **MUST**:
