@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 
 Ever get caught in a debt triangle? You know: Mike owes you 20€ for dinner last night, but he’s waiting for Anna to pay him for back for pizza last weekend, and she is waiting for you to pay her back for those movie tickets… Sounds familiar?
 
