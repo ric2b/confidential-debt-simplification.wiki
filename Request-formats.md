@@ -152,7 +152,8 @@ User C2 has a secret code for an invite to G1 from C1.
 - 409 Conflict: C2 already exists in G1 
 
 ## MAIN SERVER JOIN
-JOIN request sent by C2 to the main server (via the proxy server) after the group server accepts it's registration.
+Before accepting the registration of the user in the group server, the group server contact the main server to confirm 
+that the user is registered successfully. Upon reception of the response from the main server, the user is registered.
 
 > **Group Server -> Main server**
 >
