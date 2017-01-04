@@ -1,1 +1,7 @@
-1. [Protocol](https://github.com/ric2b/confidential-debt-simplification/wiki/Solution#solution)
+1. [Problem and Solution Concept](Problem-and-Solution-Concept)
+ 1. [Introduction](Problem-and-Solution-Concept#introduction)
+ 2. [Usage Scenarion](Problem-and-Solution-Concept#usage-scenario)
+ 3. [What are groups?](what-are-groups)
+2. [Architecture](Architecture)
+ 1. [Goals and Principals](Architecture#goals-and-principals)
+ 2. [Keeping Information Private](Architecture#keeping-information-private)
