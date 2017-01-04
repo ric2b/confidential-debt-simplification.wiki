@@ -51,20 +51,24 @@ Involved entities:
 For simplicity some assumptions are made:
 * U1 knows the public key of U2 and U2 knows the public key of U1
 * U1 knows the email address of U2
-* Both users know MS public key
+* Both users know Main Server public key
 * Group server just have one group (G1)
 
 The registration process, as shown in the above diagram, is divided in three main steps:
 
 #### INVITE
-U1 sends a registration request for user U2 to the group server. U1 includes in his request his own identifier (C1), U2 identifier (C2) and U2 email address, along with a signature of all the previous mentioned parameters. The signature is verified by the Group Server by decrypting the signature with C1 and comparing the hash in the signature with the hash of the plain text parameters, thus ensuring both the integrity of the message and U1 identity. This signature is stored in the group server database, in order to keep an irrefutable proof that U1 effectively invited U2 and therefore that he must be responsible for the behaviour of that user. This technique is used multiple times in our project in order to guarantee non-repudiation of some performed actions.
+**_(2)_** U1 sends a registration request for user U2 to the group server. U1 includes in his request his own identifier (C1), U2 identifier (C2) and U2 email address, along with a signature of all the previous mentioned parameters. The signature is verified by the Group Server by decrypting the signature with C1 and comparing the hash in the signature with the hash of the plain text parameters, thus ensuring both the integrity of the message and U1 identity.
+ 
+**_(3)_** The inviter signature is stored in the group server database, in order to keep an irrefutable proof that U1 effectively invited U2 and therefore that he must be responsible for the behaviour of that user. This technique is used multiple times in our project in order to guarantee non-repudiation of some performed actions.
 
-The group server sends an email to U2 containing all the necessary information to complete the registration:
+**_(4)_** The group server sends an email to U2 containing all the necessary information to complete the registration:
 * URL of the proxy server: necessary to communicate with the main server through the proxy server;
 * Group Server public key (GS): necessary to verify Group Server signatures;
-* A secret code. This shared secret between U2 and the group server is necessary to verify the correctness of U2 email address
+* A secret code. This shared secret between U2 and the group server is necessary to verify the correctness of U2 email address.
 
-After the reception of the email the user can effectively proceed with the registration in the main server.
+**_(5)_** The Group Server replies to the inviter with a signature of the received paramaters. U1 can then be sure that the server (FINISH)
+
+After the reception of the email the user can effectively proceed with the registration  the main server.
 
 #### JOIN
 U2 sends a join request to the group server containing C2 and the secret code previously received by mail, along with a signature of these parameters. The group server verifies the validity of the signature using the stored U2 public key and, if the secret code is correct, the server replies with a signature containing the hash of the inviter signature (Stored in the database after INVITE request). In this way U2 can both prove that he was invited by U1 and, in case of successful registration, that the group server accepted the join.
