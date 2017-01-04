@@ -1,0 +1,23 @@
+## Structure
+- client
+- group server
+- proxy server
+- main server
+
+Why do we separate the main server and group server?
+Why do we require a proxy server to communicate with the main server?
+
+## Protocol
+
+- HTTPS is used for all communications
+   What does it protects against?
+   What does it not protect?
+
+- Authentication: users are authenticated using RSA keys (signatures)
+   Why did we use this authentication mechanism and not a simple login as any other website
+   
+- Registration
+   Description of the process and each step
+   Explain the necessity of each step, each signature
+   What do we protect with each signature
+   How do we protect against the group server creating fake users and using them
