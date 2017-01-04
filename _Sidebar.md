@@ -1,0 +1,1 @@
+1. [Protocol](https://github.com/ric2b/confidential-debt-simplification/wiki/Solution#solution)
