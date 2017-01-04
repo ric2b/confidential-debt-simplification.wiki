@@ -9,6 +9,8 @@ Why do we require a proxy server to communicate with the main server?
 
 ## Protocol
 
+Use some of the diagrams in Lucidchart. It is possible that we need to update some of them
+
 - HTTPS is used for all communications
    What does it protects against?
    What does it not protect?
