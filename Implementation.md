@@ -12,12 +12,13 @@ Our communication protocol is based on two standard technologies: RSA and TLS. R
 
 ### TLS/HTTPS
 
-HTTPS (HTTP + TLS) is the standard protocol used in every web application. And we are no exception. With the use of HTTPS we ensure:
-1. communication between the clients and the servers is encrypted
-2. server authentication. The client has the certificates of both the main server and the group server. Once it establishes an HTTPS connection with them it is able to guarantee it is talking to the correct server. 
-3. protection against replay attacks.
+HTTPS (basically HTTP with the added security of a TLS connection) aims primarily at providing privacy and data integrity between the client and the web server. When secured by HTTPS, connections between a client and a server have one or more of the following properties:
 
-By using HTTPS, confidentiality of the exchanged information is ensured and man-in-the-middle attacks are prevented. 
+- **the connection is private**, because symmetric cryptography is used to encrypt the data transmitted. The keys for this symmetric encryption are generated uniquely for each connection and are based on a shared secret negotiated at the start of the session. The negotiation of a shared secret is both secure (the negotiated secret is unavailable to eavesdroppers and cannot be obtained, even by an attacker who places themselves in the middle of the connection) and reliable (no attacker can modify the communications during the negotiation without being detected).
+- **server authentication**, the identity of the server can be authenticated using public-key cryptography in conjunction with certificates.
+- **the connection ensures integrity** because each message transmitted includes a message integrity check using a message authentication code to prevent undetected loss or alteration of the data during transmission.
+
+For all this reasons, HTTPS is the standard secure protocol used in every web application. And we are no exception. It is always a good decision to use standard protocols since it saves us the trouble of reinventing the will and, above all, because those protocols are much well tested and verified than any other protocol that we could come up with.
 
 ### RSA
 
