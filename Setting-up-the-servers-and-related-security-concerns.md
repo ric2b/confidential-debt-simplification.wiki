@@ -1,32 +1,59 @@
-This web-server uses the Python Django framework. We recommend version 1.10, which is the version we developed on.
-It will be supported until December 2017. Version 1.11 will be an LTS version supported until 2020 but it's not available as of writing so we can't guarantee stability.
+> Note: there's a troubleshooting section at the end of the page, so if during the process you run into issues, be sure to check it out
+
+# Installing and configuring the tech stack for the servers
+> By the time you read this, some of the recommended versions might be wrong, be sure to check the sources (time of writing: January 2017)
+
+Both the group server and main server are written in Python with the Django framework. 
+
+
+## Python
+
+We used python 3.5 for development.  You can probably use other versions but one of our dependencies (mod_wsgi) requires Python 3.3+.
+
+#### Install
+You can get it [here](https://www.python.org) or use your package manager to install `python3` and `python3-pip`.
+
+
+## Django
+
+These 2 servers use the Python Django framework. We developed on version 1.10, which will be supported until December 2017. Version 1.11 will be an LTS version supported until 2020 but it's not available as of writing so we can't guarantee stability. When it comes out it's probably the best bet, to make sure you get security fixes for as long as possible.
 > source: https://www.djangoproject.com/download/
 
-Although Django includes a webserver for development and testing, production should use a more robust server like Apache, via mod_wsgi
+#### Install
+`pip3 install django` (or `pip` instead of `pip3`, in some OS's). Run as admin/sudo if you get a permission error.
+
+
+## Apache
+
+Although Django includes a webserver for development and testing, production should use a more robust server like Apache, via mod_wsgi.
 > source: https://docs.djangoproject.com/en/1.10/topics/install/#install-apache-and-mod-wsgi
 
-mod_wsgi requires Apache 2.0, 2.2 or 2.4 and Python 3.3+ (We used Apache 2.4 and Python 3.5)
-
-To install:
-
-1. Use your package manager to install `apache2` and make sure the apache user has permission to access your project files:
-  1. `chmod 664 ~/myproject/db.sqlite3`
-  1. `chmod 775 ~/myproject`
-  1. `sudo chown :www-data ~/myproject/db.sqlite3`
-  1. `sudo chown :www-data ~/myproject`
-1. Use your package manager to install `python3` and `python3-pip`
-
+mod_wsgi requires Apache 2.0, 2.2 or 2.4 and Python 3.3+. We used Apache 2.4.
 > source: https://modwsgi.readthedocs.io/en/develop/user-guides/quick-installation-guide.html
 
-mod_wsgi has security issues prior to version 3.4, so as of writing version 3.5+ should be used.
+#### Install 
+Use your package manager, on Debian/Ubuntu the package is named `apache2`
 
-To install:
 
-1. The documentation [suggests compiling from source](https://modwsgi.readthedocs.io/en/develop/user-guides/quick-installation-guide.html) to ensure you have a recent version. On my Ubuntu Mate the package `libapache2-mod-wsgi-py3` is quite recent so I just installed that
+## mod_wsgi
+According to the docs, mod_wsgi has security issues prior to version 3.4, so as of writing version 3.5+ should be used.
+> source: https://modwsgi.readthedocs.io/en/develop/security-issues.html
+
+
+#### Install
+The documentation [suggests compiling from source](https://modwsgi.readthedocs.io/en/develop/user-guides/quick-installation-guide.html) to ensure you have a recent version. On my Ubuntu Mate the package `libapache2-mod-wsgi-py3` is quite recent so I just installed that
+
+# Configuring the project
+
+1. Make sure the apache user group (www-data) has permission to access your project files. Example for the main server:
+  1. `chmod 664 ~/confidential-debt-simplification/main_server/db.sqlite3`
+  1. `chmod 775 ~/confidential-debt-simplification/main_server`
+  1. `sudo chown :www-data ~/confidential-debt-simplification/main_server/db.sqlite3`
+  1. `sudo chown :www-data ~/confidential-debt-simplification/main_server`
 
 1. Follow the [rest of the instructions](https://docs.djangoproject.com/en/1.10/howto/deployment/wsgi/modwsgi/) on the django documentation. (**quick time-saver**: `httpd.conf` doesn't exist on all distributions, see [here](https://wiki.apache.org/httpd/DistrosDefaultLayout) to find out where it is on your distro. For Debian/Ubuntu, you want `/etc/apache2/sites-available/000-default.conf`)
 
-> source: https://modwsgi.readthedocs.io/en/develop/security-issues.html
+
 
 At the end my `/etc/apache2/sites-available/000-default.conf` looked like this:
 
@@ -77,7 +104,9 @@ At the end my `/etc/apache2/sites-available/000-default.conf` looked like this:
 # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
 ```
 
-### Troubleshooting
+# Security concerns
+
+# Troubleshooting
 - Make sure the project works with `python3 manage.py runserver` first
 - Read the Django guide again :)
 - Make sure that the apache user (www-data) can access the project files and the wsgi.py in your project folder
