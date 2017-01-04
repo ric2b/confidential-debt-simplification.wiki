@@ -9,6 +9,7 @@
  4. [Protocol](Architecture#protocol)
 3. [Implementation](Implementation)
  1. [Web Technologies](Implementation#web-technologies)
+  1. [SQL Injection] Implementation#a-note-regarding-sql-injection
  2. [Security Technologies](Implementation#security-technologies)
   1. [TLS/HTTPS](Implementation#tlshttps)
   2. [RSA](Implementation#rsa)
