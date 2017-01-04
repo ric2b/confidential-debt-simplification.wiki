@@ -8,9 +8,13 @@ Group Bank is a web application developed using the [Django](https://www.djangop
 Our communication protocol is based on two standard technologies: RSA and TLS. RSA is used to authenticate the users and to sign records such as an Invite or an UOMe. TLS is used to encrypt the communication between each component in the system. Since all communication is made using the HTTP protocol, we may refer to the pair as HTTPS.
 
 ### TLS/HTTPS
-HTTPS is the standard protocol used in every web application. 
 
-* **HTTPS:** all the involved communications use HTTPS to encrypt the traffic. In this way, confidentiality of the exchanged information is ensured and man-in-the-middle attacks are prevented. HTTPS provides also protection against replay attacks (TODO: all kind of replay attacks? Should I describe the mechanisms used? Can't find any information) 
+HTTPS (HTTP + TLS) is the standard protocol used in every web application. And we are no exception. With the use of HTTPS we ensure:
+1. communication between the clients and the servers is encrypted
+2. server authentication. The client has the certificates of both the main server and the group server. Once it establishes an HTTPS connection with them it is able to guarantee it is talking to the correct server. 
+3. protection against replay attacks.
+
+Confidentiality of the exchanged information is ensured and man-in-the-middle attacks are prevented. 
 
 ### RSA (Rivest-Shamir-Adleman)
 
