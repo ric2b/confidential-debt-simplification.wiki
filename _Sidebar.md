@@ -13,3 +13,6 @@
   1. [TLS/HTTPS](Implementation#tlshttps)
   2. [RSA](Implementation#rsa)
  3. [Client application](Implementation#client-application)
+ 4. [Request Formats](Request-formats)
+4. [Main/Group Server Setup](Setting-up-the-group-and-main-servers-and-related-security-concerns)
+5. [Proxy Server Setup](Setting-up-the-proxy-server#proxy-server-setup)
