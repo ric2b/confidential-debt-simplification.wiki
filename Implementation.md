@@ -3,7 +3,7 @@
 ## Web Technologies
 Group Bank is a web application developed using the [Django](https://www.djangoproject.com) Web framework. We chose Django for four reasons: first, easy of development, we were already familiar with the framework and we felt very comfortable using it; second, its extensive and detailed documentation; third, it is _fast_; and fourh, security, Django provides some functions that help developers avoid many common security mistakes, such as SQL injection, cross-site scripting, cross-site request forgery and clickjacking. In part we also chose Django because we wanted to develop with Python and Django is the _de facto_ standard Web framework for Python. Python  is a very articulated language that allows for easy development and quick deployment.
 
-## A note regarding SQL Injection
+### Note regarding SQL Injection
 SQL injection is a type of attack where a malicious user is able to execute arbitrary SQL code on a database. This can result in records being deleted or data leakage. By using Django’s querysets, the resulting SQL will be properly escaped by the underlying database driver providing protection against SQL Injection attacks.
 
 ## Security Technologies
@@ -17,7 +17,7 @@ HTTPS (HTTP + TLS) is the standard protocol used in every web application. And w
 2. server authentication. The client has the certificates of both the main server and the group server. Once it establishes an HTTPS connection with them it is able to guarantee it is talking to the correct server. 
 3. protection against replay attacks.
 
-Confidentiality of the exchanged information is ensured and man-in-the-middle attacks are prevented. 
+By using HTTPS, confidentiality of the exchanged information is ensured and man-in-the-middle attacks are prevented. 
 
 ### RSA
 
