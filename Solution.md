@@ -7,7 +7,7 @@ In order to ensure confidentiality, availability and integrity of the exchanged 
 * **HTTPS:** all the involved communications use HTTPS to encrypt the traffic. In this way, confidentiality of the exchanged information is ensured and man-in-the-middle attacks are prevented. HTTPS connection negotiations procedures provide also protection against most of the relevant replay attacks.
 * **RSA:** cryptosystem used to generate asymmetric key pairs of 2048 bits. Asymmetric keys are used for authenticating messages sent by the involved entities by means of signatures. To protect the integrity of the signatures an hashing algorithm (TODO: SHA2?) is used to hash the signed message. 
 
-### Registration 
+### Registration of user with the Group Server 
 
 [![Registration Protocol](https://github.com/ric2b/confidential-debt-simplification/blob/master/media/protocol/CSC_project_protocol_Invite.png)](https://github.com/ric2b/confidential-debt-simplification/blob/master/media/protocol/CSC_project_protocol_Invite.png?raw=true)
 
@@ -55,3 +55,17 @@ After the reception of the email the user can effectively proceed with the regis
 **_(9-10)_** Before confirming U2, the Group Server needs to inform the Main Server of the correct registration of U2. This is done through a JOIN message sent to the main server, containing C2 and GS signed by the group server. The main server stores this last signature for non-repudiation and confirms the join. 
 
 **_(11)_** The Group Server then definitively confirms the user and communicates to U2 that he is successfully registered. From now on, U2 will be part of G1 and other invitations can be issued by him.
+
+### Group server registration
+A user (group server manager) wants to register a new Group Server and a new Proxy server with the main server.
+
+**_(1)_** The user must send to the main server a REGISTER request that includes G1 ID and a signature containing the name of the new group, the IP address of the Proxy Server, the IP address of the Group Server and the new Group Server public key. The Main Server stores in the database the addresses along with the signature as a future proof of the registration request.
+
+###UOMe 
+
+The above diagram shows different requests related to UOMEs:
+
+####ISSUE UOME
+
+
+####
