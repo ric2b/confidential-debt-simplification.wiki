@@ -38,20 +38,52 @@ When a user is created it generates a public key and a private key. The public k
 
 There is never a session established between the users and any of the servers. Consequently, the users need to identify themselves every time they make a request. They accomplish this by appending their ID to the request they send to the server. When the servers receive the request, since both the group and the main server keep a record of the registered IDs, they can check their databases and to see if the received ID is registered. However, just claiming to be user C1 does not prove that I am user C1. I need to prove I really am user C1. We accomplish this by having the users sign every request they make and send both the request and its signature to the servers. The servers can then check the signature and confirm that the user claiming to be user C1 really is user C1. Actually what the server is checking is if a user claiming to be the user with public key C1 knows the private key corresponding to C1. For this reason the private key should never be shared with anyone!
 
-## Protocol
+### Registration 
 
-Use some of the diagrams in Lucidchart. It is possible that we need to update some of them
+[![Registration Protocol](https://github.com/ric2b/confidential-debt-simplification/blob/master/media/protocol/CSC_project_protocol_Invite.png)](https://github.com/ric2b/confidential-debt-simplification/blob/master/media/protocol/CSC_project_protocol_Invite.png?raw=true)
 
-- HTTPS is used for all communications
-   What does it protects against?
-   What does it not protect?
 
-- Authentication: users are authenticated using RSA keys (signatures)
-   Why did we use this authentication mechanism and not a simple login as any other website
-   Advantages and disadvantages (disadvantage verifying and signing is more expensive then checking if a password is correct)
-   
-- Registration
-   Description of the process and each step
-   Explain the necessity of each step, each signature
-   What do we protect with each signature
-   How do we protect against the group server creating fake users and using them
+Involved entities:
+* **Group Server** 
+* **Main Server**
+* **User 1 (U1):** the inviter. This user is already registered in the Group Server as part of group G1 and therefore he can invite other users to join the same group. He is identified by his **public key C1**. 
+* **User 2 (U2):** the invitee. This user is not registered and he wants to join group G1. This user is identified by his **public key C2**. 
+
+For simplicity some assumptions are made:
+* U1 knows the public key of U2 and U2 knows the public key of U1
+* U1 knows the email address of U2
+* Both users know Main Server public key
+* Group server just have one group (G1)
+
+The registration process, as shown in the above diagram, is divided in three main steps:
+
+> Numbers in italic bold between parenthesis are references to the steps in the diagram
+
+#### INVITE
+**_(2)_** U1 sends a registration request for user U2 to the group server. U1 includes in his request his own identifier (C1), U2 identifier (C2) and U2 email address, along with a signature of all the previous mentioned parameters. The signature is verified by the Group Server by decrypting the signature with C1 and comparing the hash in the signature with the hash of the plain text parameters, thus ensuring both the integrity of the message and U1 identity.
+ 
+**_(3)_** The inviter signature is stored in the group server database, in order to keep an irrefutable proof that U1 effectively invited U2 and therefore that he must be responsible for the behaviour of that user. This technique is used multiple times in our project in order to guarantee non-repudiation of some performed actions.
+
+**_(4)_** The group server sends an email to U2 containing all the necessary information to complete the registration:
+* URL of the proxy server: necessary to communicate with the main server through the proxy server;
+* Group Server public key (GS): necessary to verify Group Server signatures;
+* A secret code. This shared secret between U2 and the group server is necessary to verify the correctness of U2 email address.
+
+**_(5)_** The Group Server replies to the inviter with a signature of the received paramaters. U1 can then be sure that the server (FINISH)
+
+After the reception of the email the user can effectively proceed with the registration with the Group Server.
+
+#### JOIN
+**_(6)_** U2 sends a join request to the group server containing C2 and the secret code previously received by mail, along with a signature of these parameters. 
+
+**_(7)_** The group server verifies the validity of the signature using C2 (obtained in the INVITE request) and, if the secret code is correct, the server replies with a signature containing the inviter signature (stored in the database after INVITE request). In this way U2 can both prove that he was invited by U1 and, in case of successful registration, that the group server accepted the join.
+
+#### CONFIRM JOIN 
+**_(8)_** U2 confirms his definitive willingness to join the group by sending to the Group Server the signature of the Group Server signature previously received with the JOIN response. 
+
+**_(12)_** The group server stores the received signature, so that U2 can not repudiate his join. 
+
+**_(9-10)_** Before confirming U2, the Group Server needs to inform the Main Server of the correct registration of U2. This is done through a JOIN message sent to the main server, containing C2 and GS signed by the group server. The main server stores this last signature for non-repudiation and confirms the join. 
+
+**_(11)_** The Group Server then definitively confirms the user and communicates to U2 that he is successfully registered. From now on, U2 will be part of G1 and other invitations can be issued by him.
+
