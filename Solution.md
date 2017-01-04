@@ -5,10 +5,11 @@ In order to ensure confidentiality, availability and integrity of the exchanged 
 
 ### Used cryptographic protocols
 * **HTTPS:** all the involved communications use HTTPS to encrypt the traffic. In this way, confidentiality of the exchanged information is ensured and man-in-the-middle attacks are prevented. HTTPS connection negotiations procedures provide also protection against most of the relevant replay attacks.
-* **RSA:** algorithm used to generate asymmetric key pairs of 2048 bits. Asymmetric keys are used for authenticating messages sent by the involved entities by means of signatures. To protect the integrity of the signatures an hashing algorithm (TODO: SHA2?) is used to hash the signed message. 
+* **RSA:** cryptosystem used to generate asymmetric key pairs of 2048 bits. Asymmetric keys are used for authenticating messages sent by the involved entities by means of signatures. To protect the integrity of the signatures an hashing algorithm (TODO: SHA2?) is used to hash the signed message. 
 
 ### Registration 
-![Registration Protocol](https://s29.postimg.org/anhqmtcuv/CSC_project_protocol_Invite.png)
+
+![Registration Protocol](../../blob/master/media/protocol/CSC_project_protocol_Invite.png)
 
 
 Involved entities:
