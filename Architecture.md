@@ -1,8 +1,22 @@
-## Goals and Requirements
+## Goals and Principals
 
 We found a problem that we believe to be very common, and our goal is to provide a solution that is simple to use, private, and secure. Every time the three words: simplicity, privacy, and security; appear in the requirements of a problem, solving that problem is immediately a big challenge. We have taken on that challenge and we believe to have came up with solution that has a very good balance between easy of use and security.
 
 Your information, regardless of whatever it is, is your information and you should have full control of what information you share and with who you share it. We strongly believe that a user should never be forced to trade is privacy for convenience. We designed and engineered Group Bank with this principal in mind, therefore, user privacy and security are a big deal for us.
+
+## 
+
+Keeping the information of the users private is one of the main goals of Group Bank. We don't want to have the ability to access the information of the user at any time. However for Group Bank to be able to minimize the number of transactions required to settle the debts within a group it needs to access some of information about the transactions: the amount and the identification of the parties involved. You are probably thinking right now: "but that is almost all of the most relevant and private information regarding a transaction". That is true. We could solve this problem by protecting the users and not providing any identifiable information such as IP addresses or email addresses. However, for the service to work correctly we need to be able to identify who owes money to who and force that person to pay his that. So this solution is no good.
+
+To solve the issue we designed the system based on the fundamental ideas of segregation of duties and knowledge segregation. The idea is to split the responsibility (and ability) to identify the users and the responsibility (and ability) to store and access the transactions. One entity is responsible to identify the user and therefore has knows some identifiable information about the user, and other separate and not related entity is responsible to store and manage the transactions but it only knows the users by their ID (see section [User Authentication](#user-authentication)) which can not use to trace back to the actual user by itself.
+
+The system is comprised with three components: the group server, the main server, and the proxy server. The group server is the one responsible for the identification of the users, but without any knowledge of the transaction history. The main server is core of the Group Bank service, it is the one storing the transaction history and the one who performs the computations necessary to minimize the number of transactions required to settle a debt within a group. However, this last server does not know any identifiable information about the user just a random number that identifies the user within the system but with which the main server is not able to identify the people behind the transactions. As things are right now, there is still a way for the main server to identify a user, and that is through its IP address. This issue can be solved in multiple ways: the cooler way would be for the user to communicate with the server through the [TOR](www.torproject.org) network, which provides complete anonymity to the user. The other would be using a proxy server that is not related in any way to the main server manager and which does not relay the IP address of the user. With the use of a proxy server the main server would see only the IP address of the proxy server a never the user's. 
+
+The use of a proxy server does not imply that the user establishes an HTTPS connection with the proxy server, which in turn establishes another HTTPS connection with the main server and just forwards the messages. No, this is no good, since the proxy server would have access to the information in the transactions. Instead we establish an HTTPS connection with the main server with the proxy server working as a man in the middle. Of course, we know that HTTPS protects all information against man in the middle attacks an, therefore, the proxy server would not have access to any of the information in the transactions. The only information the proxy server knows is that a user with some IP address made a request to the main server.
+
+This strategy works very well if the server managers don't collude with each other (we'll explain later why this would be unlikely).
+
+
 
 The three pillars of information security are confidentiality, integrity, and availability. Every security requirement you try to meet ultimately boils down to one of these three pillars, and every threat you try to address ultimately threatens one of them. In our cases each of these pillars can be translated to more specific and directed requirements.
 
@@ -21,7 +35,6 @@ Availability:
 
 ## Structure
 
-### Ok, how? I don't want my transactions out in the open
 The system relies on a fundamental idea: The identities of the users should be decoupled from the transaction history, such that any one server knows, at most, just one of them. If the server managers don't collude with each other (we'll explain later why this would be unlikely), your transaction data is safe. 
 
 This decoupling is done by assigning random numbers to users, as identifiers. The server storing the transactions and making calculations only sees these random numbers, so it has no idea who it is. If someone leaks a user's identity to the this server (we call it the _main server_) the server will be able to know all your transactions, but your transactions are still hidden from everyone else (unless the _main server_ leaks it's database).
