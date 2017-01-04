@@ -16,25 +16,5 @@ It is Saturday night, you, Bob and Alice, are studying (playing video games) at 
 
 As we said before, Group Bank does not look at individual debts, instead it considers all debts and computes the most efficient way (in number of transactions) for _everybody_ to settle their debts. The question now is: who is everybody? all man kind? It wouldn't make much sense having to pay 10€ to some user living in Antarctica to settle my debts when I live in the worm an cozy continent of Europe. That's why we came up with groups. Groups restrict the simplification process to a smaller portion of users. You can think of a group as a group of friends which you usually loan or borrow money.
 
-## Goals and Requirements
-
-We found a problem that we believe to be very common, and our goal is to provide a solution that is simple to use, private, and secure. Every time the three words: simplicity, privacy, and security; appear in the requirements of a problem, solving that problem is immediately a big challenge. We have taken on that challenge and we believe to have came up with solution that has a very good balance between easy of use and security.
-
-Your information, regardless of whatever it is, is your information and you should have full control of what information you share and with who you share it. We strongly believe that a user should never be forced to trade is privacy for convenience. We designed and engineered Group Bank with this principal in mind, therefore, user privacy and security are a big deal for us.
-
-The three pillars of information security are confidentiality, integrity, and availability. Every security requirement you try to meet ultimately boils down to one of these three pillars, and every threat you try to address ultimately threatens one of them. In our cases each of these pillars can be translated to more specific and directed requirements.
-
-Confidentiality: 
-- A debt incurred between two users and all of its information (including the users involved) is only available to those users;
-- The Group Bank service may have access to the information
-- the service provider should not be able to identify the people involved in the UOMes, in other words, the UOMes should be private
-	
-Integrity:
-- the service provider should not be able to change or forge UOMe records
-- the users should not be able to create fake UOMe records
-
-Availability:
-- the history of the UOMes should be kept forever
-- any user should be able to access its history at any time
 
 
