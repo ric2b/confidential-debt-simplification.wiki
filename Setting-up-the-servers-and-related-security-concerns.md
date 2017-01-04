@@ -1,14 +1,14 @@
 > Note: there's a troubleshooting section at the end of the page, so if during the process you run into issues, be sure to check it out
 
 # Installing the tech stack for the group and main servers
-> By the time you read this, some of the recommended versions might be wrong, be sure to check the sources (time of writing: January 2017)
+> By the time you read this, some of the recommended versions might be wrong be sure to check the sources (time of writing: January 2017)
 
-Both the group server and main server are written in Python with the Django framework. 
+Both the group server and main server are written in Python3 with the Django framework. 
 
 
 ## Python
 
-We used python 3.5 for development.  You can probably use other versions but one of our dependencies (mod_wsgi) requires Python 3.3+.
+We used python 3.5 for development.  You can probably use other versions but sone of our dependencies (mod_wsgi and the cryptography library) require Python 3.3+.
 
 #### Install
 You can get it [here](https://www.python.org) or use your package manager to install `python3` and `python3-pip`.
@@ -43,6 +43,14 @@ According to the docs, mod_wsgi has security issues prior to version 3.4, so as 
 #### Install
 The documentation [suggests compiling from source](https://modwsgi.readthedocs.io/en/develop/user-guides/quick-installation-guide.html) to ensure you have a recent version. On my Ubuntu Mate the package `libapache2-mod-wsgi-py3` is quite recent so I just installed that
 
+## Cryptography library
+
+Use pip, like with Django. `pip3 install cryptography`
+> source: https://cryptography.io/en/latest/installation/
+
+## Our utils library (common code between the servers and the client)
+from the project's root folder run `pip3 install .`
+
 # Configuring the project
 
 1. Make sure the apache user group (www-data) has permission to access your project files. Example for the main server:
@@ -52,7 +60,6 @@ The documentation [suggests compiling from source](https://modwsgi.readthedocs.i
   1. `sudo chown :www-data ~/confidential-debt-simplification/main_server`
 
 1. Follow the [rest of the instructions](https://docs.djangoproject.com/en/1.10/howto/deployment/wsgi/modwsgi/) on the django documentation. (**quick time-saver**: `httpd.conf` doesn't exist on all distributions, see [here](https://wiki.apache.org/httpd/DistrosDefaultLayout) to find out where it is on your distro. For Debian/Ubuntu, you want `/etc/apache2/sites-available/000-default.conf`)
-
 
 
 At the end my `/etc/apache2/sites-available/000-default.conf` looked like this:
