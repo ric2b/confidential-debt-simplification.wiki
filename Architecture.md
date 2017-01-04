@@ -14,48 +14,20 @@ The system is comprised with three components: the group server, the main server
 
 The use of a proxy server does not imply that the user establishes an HTTPS connection with the proxy server, which in turn establishes another HTTPS connection with the main server and just forwards the messages. No, this is no good, since the proxy server would have access to the information in the transactions. Instead we establish an HTTPS connection with the main server with the proxy server working as a man in the middle. Of course, we know that HTTPS protects all information against man in the middle attacks an, therefore, the proxy server would not have access to any of the information in the transactions. The only information the proxy server knows is that a user with some IP address made a request to the main server.
 
-This strategy works very well if the server managers don't collude with each other (we'll explain later why this would be unlikely).
+This strategy works very well if the server managers don't collude with each other. The main server should be managed by a stranger, since group members know everyone's identity. Imagine it as public service, like GitHub. If it's large enough it won't risk its reputation by colluding with someone only to get a single group's information. We argue that it won't even care enough about a single group's information anyway.
 
 
 
-The three pillars of information security are confidentiality, integrity, and availability. Every security requirement you try to meet ultimately boils down to one of these three pillars, and every threat you try to address ultimately threatens one of them. In our cases each of these pillars can be translated to more specific and directed requirements.
 
-Confidentiality: 
-- A debt incurred between two users and all of its information (including the users involved) is only available to those users;
-- The Group Bank service may have access to the information
-- the service provider should not be able to identify the people involved in the UOMes, in other words, the UOMes should be private
-	
-Integrity:
-- the service provider should not be able to change or forge UOMe records
-- the users should not be able to create fake UOMe records
 
-Availability:
-- the history of the UOMes should be kept forever
-- any user should be able to access its history at any time
 
-## Structure
 
-The system relies on a fundamental idea: The identities of the users should be decoupled from the transaction history, such that any one server knows, at most, just one of them. If the server managers don't collude with each other (we'll explain later why this would be unlikely), your transaction data is safe. 
 
-This decoupling is done by assigning random numbers to users, as identifiers. The server storing the transactions and making calculations only sees these random numbers, so it has no idea who it is. If someone leaks a user's identity to the this server (we call it the _main server_) the server will be able to know all your transactions, but your transactions are still hidden from everyone else (unless the _main server_ leaks it's database).
 
-The users in a group should still be able to identify each other, of course. This is done via what we call the _group server_.
-This server keeps track of who is associated with each random number, so that when the _main server_ says "settle your debt by paying 5€ to #9619827364912", the application can show you "settle your debt by paying 5€ to Alice"
-
-Here's a diagram of the architecture:
-![Project architecture](media/project_architecture.png)
 
 You probably noticed a third server, the _proxy server_. It will most likely run on the same machine as the _group server_, all it has to do is mask the IP address of users that want to talk to the _main server_, by relaying their communication. It can't read/modify anything because the communication is encrypted with HTTPS
 
 As you can see on the diagram, the _main server_ should be managed by a stranger, since group members know everyone's identity. Imagine it as public service, like GitHub. If it's large enough it won't risk it's reputation by colluding with someone only to get a single group's information (it probably won't even care enough about a single group's information anyway)
-
-- client
-- group server
-- proxy server
-- main server
-
-Why do we separate the main server and group server?
-Why do we require a proxy server to communicate with the main server?
 
 
 ## User Authentication
