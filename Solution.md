@@ -2,6 +2,10 @@
 
 ## Requirements
 
+Information security 
+
+As with any other service that want to provide information security to its use
+
 __**These are just notes for now**__
 
 three pillars of information security: confidentiality, integrity, and availability
@@ -16,6 +20,8 @@ Every requirement you try to meet ultimately boils down to one of these three pi
 	
 - integrity:
 	- the service provider should not be able to change or forge UOMe records
+	- the users should not be able to create fake UOMe records
+	- 
 
 - availability:
 	- the history of the UOMes should be kept forever
@@ -23,7 +29,16 @@ Every requirement you try to meet ultimately boils down to one of these three pi
 
 ## Structure
 
+
+
 ## Protocol
+
+- MITM attacks
+- Replay attacks:
+	- by some wierdo
+	- by the main or group servers
+- DoS attacks
+
 
 
 
