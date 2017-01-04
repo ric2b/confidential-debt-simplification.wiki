@@ -51,7 +51,14 @@ Use pip, like with Django. `pip3 install cryptography`
 ## Our utils library (common code between the servers and the client)
 from the project's root folder run `pip3 install .`
 
-# Configuring the project
+# Configuring the servers (do this for both the group server and main server)
+
+1. Create the database:
+  1. `python3 manage.py sqlmigrate main_server_app 0001`
+  1. `python3 manage.py migrate`
+  1. Test the server by running `python3 manage.py runserver`
+  1. `python3 manage.py createsuperuser` to create an admin user for you
+  1. Open a browser to `127.0.0.1:8000/admin` and add any needed data, like the owner user
 
 1. Make sure the apache user group (www-data) has permission to access your project files. Example for the main server:
   1. `chmod 664 ~/confidential-debt-simplification/main_server/db.sqlite3`
@@ -114,8 +121,9 @@ At the end my `/etc/apache2/sites-available/000-default.conf` looked like this:
 # Security concerns
 
 # Troubleshooting
-- Make sure the project works with `python3 manage.py runserver` first
+- Make sure the server works by running `python3 manage.py runserver` from the server folder first
 - Read the Django guide again :)
+- Make sure you created the database _on each_ server (`db.sqlite3`)
 - Make sure that the apache user (www-data) can access the project files and the wsgi.py in your project folder
 - To ensure that your configuration file has the correct syntax, run `sudo apache2ctl configtest`
 - If the server responds but you have an error from Apache, check the logs: `/var/log/apache2/error.log`
