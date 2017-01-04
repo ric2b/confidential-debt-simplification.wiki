@@ -154,7 +154,7 @@ User C2 has a secret code for an invite to G1 from C1.
 ## MAIN SERVER JOIN
 JOIN request sent by C2 to the main server (via the proxy server) after the group server accepts it's registration.
 
-> **C2 -> Proxy server -> Main server**
+> **Group Server -> Main server**
 >
 > **POST: /join-group**
 >```
