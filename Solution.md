@@ -91,6 +91,8 @@ User C2 can ask for pending UOMEs by issuing a PENDING request.
 ###ACCEPT UOME
 User C2 confirms the UOME received in PENDING
 
-**_(9)_** C2 signs everything (again, )
+**_(9)_** C2 signs everything and accept the UOME
+
+**_(10)_** The Main server stores the signature received in C2 as a future proof that the UOME was accepted by C2. The correct operation is acknowledged in _(11)_ 
 
 ####
