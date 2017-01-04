@@ -68,10 +68,18 @@ The registration process, as shown in the above diagram, is divided in three mai
 
 **_(5)_** The Group Server replies to the inviter with a signature of the received paramaters. U1 can then be sure that the server (FINISH)
 
-After the reception of the email the user can effectively proceed with the registration  the main server.
+After the reception of the email the user can effectively proceed with the registration with the Group Server.
 
 #### JOIN
-U2 sends a join request to the group server containing C2 and the secret code previously received by mail, along with a signature of these parameters. The group server verifies the validity of the signature using the stored U2 public key and, if the secret code is correct, the server replies with a signature containing the hash of the inviter signature (Stored in the database after INVITE request). In this way U2 can both prove that he was invited by U1 and, in case of successful registration, that the group server accepted the join.
+**_(6)_** U2 sends a join request to the group server containing C2 and the secret code previously received by mail, along with a signature of these parameters. 
+
+**_(7)_** The group server verifies the validity of the signature using C2 (obtained in the INVITE request) and, if the secret code is correct, the server replies with a signature containing the inviter signature (stored in the database after INVITE request). In this way U2 can both prove that he was invited by U1 and, in case of successful registration, that the group server accepted the join.
 
 #### CONFIRM JOIN 
-U2 confirms his definitive willing to join the group by sending to the Group Server the signature of the Group Server signature previously received with the JOIN response. The group server stores the received signature, so that U2 can not repudiate his join. Before confirming U2, the Group Server needs to inform the main server of the correct registration of U2. This is done through a JOIN message sent to the main server, containing C2 and GS signed by the group server. The main server stores this last signature for non-repudiation and confirms the join. The Group Server then definitively confirms the user and communicates to U2 that he is successfully registered. From now on, U2 will be part of G1 and other invitations can be performed by him.
+**_(8)_** U2 confirms his definitive willingness to join the group by sending to the Group Server the signature of the Group Server signature previously received with the JOIN response. 
+
+**_(12)_** The group server stores the received signature, so that U2 can not repudiate his join. 
+
+**_(9-10)_** Before confirming U2, the Group Server needs to inform the Main Server of the correct registration of U2. This is done through a JOIN message sent to the main server, containing C2 and GS signed by the group server. The main server stores this last signature for non-repudiation and confirms the join. 
+
+**_(11)_** The Group Server then definitively confirms the user and communicates to U2 that he is successfully registered. From now on, U2 will be part of G1 and other invitations can be issued by him.
