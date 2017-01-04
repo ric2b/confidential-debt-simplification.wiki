@@ -65,6 +65,9 @@ A user (group server manager) wants to register a new Group Server and a new Pro
 
 ###UOMEs 
 
+[Invite](https://github.com/ric2b/confidential-debt-simplification/blob/master/media/protocol/CSC_project_protocol_UOMe.png)
+
+
 The above diagram shows different requests related to UOMEs. The proxy server is not showed, but each request must pass through the proxy server first.
 
 ####ISSUE UOME
