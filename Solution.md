@@ -59,6 +59,9 @@ After the reception of the email the user can effectively proceed with the regis
 ### Group server registration
 A user (group server manager) wants to register a new Group Server and a new Proxy server with the main server.
 
+[![Registration Protocol](https://github.com/ric2b/confidential-debt-simplification/blob/master/media/protocol/CSC_project_protocol_Group_server_Registration.png)](https://github.com/ric2b/confidential-debt-simplification/blob/master/media/protocol/CSC_project_protocol_Group_server_Registration.png?raw=true)
+CSC_project_protocol_Group_server_Registration.png
+
 **_(1)_** The user must send to the main server a REGISTER request that includes G1 ID and a signature containing the name of the new group, the IP address of the Proxy Server, the IP address of the Group Server and the new Group Server public key. The Main Server stores in the database the addresses along with the signature as a future proof of the registration request.
 
 **_(2)_** The Main Server replies confirming the correct registration
