@@ -62,7 +62,9 @@ The group server sends an email to U2 containing all the necessary information t
 After the reception of the email the user can effectively proceed with the registration in the main server.
 
 #### JOIN
- 
+U2 sends a join request to the group server containing his public identity and the secret code previously received by mail, along with a signature of these parameters. The group server verifies the validity of the signature using the stored U2 public key and, if the secret code is correct, the server responds with a signature containing the inviter signature (previously stored in the database). In this way U2 can both prove that he was invited by U1 and that the group server accepted his registration.
+
+#### CONFIRM JOIN 
 
 
  
