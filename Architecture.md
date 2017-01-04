@@ -35,8 +35,9 @@ The servers themselves also have RSA keys, so that the servers also cannot repud
 In short, every entity involved in the system will hold RSA keys and signatures are used in pretty much every action.
 
 ## Protocol
+In order to ensure confidentiality, availability and integrity of the exchanged information and to prevent attacks that could undermine these principles, a security protocol for user registration has been implemented. A detailed description is given below.
 
-### Registration 
+### Registration of user with the Group Server 
 
 [![Registration Protocol](https://github.com/ric2b/confidential-debt-simplification/blob/master/media/protocol/CSC_project_protocol_Invite.png)](https://github.com/ric2b/confidential-debt-simplification/blob/master/media/protocol/CSC_project_protocol_Invite.png?raw=true)
 
@@ -85,3 +86,41 @@ After the reception of the email the user can effectively proceed with the regis
 
 **_(11)_** The Group Server then definitively confirms the user and communicates to U2 that he is successfully registered. From now on, U2 will be part of G1 and other invitations can be issued by him.
 
+### Group server registration
+A user (group server manager) wants to register a new Group Server and a new Proxy server with the main server.
+
+**_(1)_** The user must send to the main server a REGISTER request that includes G1 ID and a signature containing the name of the new group, the IP address of the Proxy Server, the IP address of the Group Server and the new Group Server public key. The Main Server stores in the database the addresses along with the signature as a future proof of the registration request.
+
+**_(2)_** The Main Server replies confirming the correct registration
+
+###UOMEs 
+
+The above diagram shows different requests related to UOMEs. The proxy server is not showed, but each request must pass through the proxy server first.
+
+####ISSUE UOME
+
+**_(1)_** U1 sends to the Main Server a request for a UOME containing the group id G1, the loaner id C1, the debtor id C2, the actual debt amount X and a brief description of the UOME. 
+
+**_(2)_** The main server stores these values in the database, but the UOME is not still confirmed.
+
+**_(3)_** The main server replies with the UOME_id and a signature that confirms the correct reception of the request by the main server
+
+####CONFIRM UOME
+
+**_(4)_** To confirm the UOME, C1 signs all the paramenters sent in _(1)_ but adding also the UOME ID. In this way we prevent the Main Server from creating multiple UOMEs with the same signature since now every signature contains the unique ID.
+
+**_(5)_** the signature sent in _(4)_ is stored in the Main Server database to prove that the user effectively issued the UOME. The UOME is then correctly confirmed and an acknowledgment is sent back to the user as shown in _(6)_
+
+####PENDING
+User C2 can ask for pending UOMEs by issuing a PENDING request.
+
+**_(7)_** U2 asks for his pending UOMEs. To prove that the request comes from U2 a signature is included.
+
+**_(8)_** The Main Server replies with C2 total balance and all the relevant parameters of the UOME issued by C1. C1 signature is also sent so that C2 can check that the UOME he is receiving was effectively issued by a valid user C1
+
+###ACCEPT UOME
+User C2 confirms the UOME received in PENDING
+
+**_(9)_** C2 signs everything (again, )
+
+####
