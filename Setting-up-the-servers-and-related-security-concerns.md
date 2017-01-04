@@ -141,7 +141,7 @@ You **MUST**:
 You should also:
 - Run `python3 manage.py check --deploy` from each server's folder main folder to get security warnings from Django
 - Check the [Django deployment checklist](https://docs.djangoproject.com/en/1.8/howto/deployment/checklist/)
-
+- Check Django's [additional security topics](https://docs.djangoproject.com/en/1.10/topics/security/#additional-security-topics)
 > source: https://docs.djangoproject.com/en/1.8/howto/deployment/checklist/
 
 # Troubleshooting
