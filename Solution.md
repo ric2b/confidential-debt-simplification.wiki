@@ -1,9 +1,5 @@
 # Solution
 
-## Structure
-
-
-
 ## Protocol
 In order to ensure confidentiality, availability and integrity of the exchanged information and to prevent attacks that could undermine these principles, a security protocol for user registration has been implemented. A detailed description is given below.
 
