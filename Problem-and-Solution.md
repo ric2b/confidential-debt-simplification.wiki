@@ -6,6 +6,12 @@ In the end, it is possible that nobody owes anyone anything or that only one tra
 
 Group Bank allows you to create a group with a bunch of your friends and to keep record of the debts incurred between each other. Furthermore, it simplifies the process of paying out the debts. Instead of indicating for you to pay each individual debt, it groups all debts within a group and computes the most efficient way (in number of transactions) for everybody to settle their debts.
 
+## Usage Scenario
+
+Everything is easier to understand with a simple example.
+
+It is Saturday night, you, Bob and Alice, are studying (playing video games) at your house. Dinner time is approaching and all of you start to get a little hungry and decide to order a pizza. Once the pizza arrives you go get the door and the delivery man says: it will be 24€ please. To be a good host you decide to pay the bill yourself, but since your nobody's mom, the 24€ will be split between you and your friends. You think "No problem, i'll just divide 24€ by 3. How much is that again? Oh 8€ each". You rush to tell your friends that each one owes you 8€ for the pizza. But then, Alice says "But you still owe me 9€ for the concert tickets last week", next Bob says "Yes Alice, but you still owe me 7€ from last night". At this point nobody knows what is the score... who is winning here? But then, you remember that's what Group Bank is for. You open up the app and issue an You Owe Me (UOMe) with the amount of 24€ to be split between you, Alice, and Bob. To help you recognize later where did this debt came from, you include a small description "Pizza on study (play) night". Both Bob and Alice receive a notification (of course they all also use Group Bank, they are cool ) and confirm it. Bob and Alice follow your lead and do exactly the same thing for their respective loans. Done! At this point, all three of you know that, it turns out, nobody owes anybody anything. Easy right?
+
 ## Goals and Requirements
 
 We found a problem that we believe to be very common, and our goal is to provide a solution that is simple to use, private, and secure. Every time the three words: simplicity, privacy, and security; appear in the requirements of a problem, solving that problem is immediately a big challenge. We have taken on that challenge and we believe to have came up with solution that has a very good balance between easy of use and security.
@@ -28,8 +34,4 @@ Confidentiality:
 	- the history of the UOMes should be kept forever
 	- any user should be able to access its history at any time
 
-## How should you use it?
 
-Everything is easier to understand with a simple example.
-
-It is Saturday night, you, Bob and Alice, are studying (playing video games) at your house. Dinner time is approaching and all of you start to get a little hungry and decide to order a pizza. Once the pizza arrives you go get the door and the delivery man says: it will be 24€ please. To be a good host you decide to pay the bill yourself, but since your nobody's mom, the 24€ will be split between you and your friends. You think "No problem, i'll just divide 24€ by 3. How much is that again? Oh 8€ each". You rush to tell your friends that each one owes you 8€ for the pizza. But then, Alice says "But you still owe me 9€ for the concert tickets last week", next Bob says "Yes Alice, but you still owe me 7€ from last night". At this point nobody knows what is the score... who is winning here? But then, you remember that's what Group Bank is for. You open up the app and issue an You Owe Me (UOMe) with the amount of 24€ to be split between you, Alice, and Bob. To help you recognize later where did this debt came from, you include a small description "Pizza on study (play) night". Both Bob and Alice receive a notification (of course they all also use Group Bank, they are cool ) and confirm it. Bob and Alice follow your lead and do exactly the same thing for their respective loans. Done! At this point, all three of you know that, it turns out, nobody owes anybody anything. Easy right?
