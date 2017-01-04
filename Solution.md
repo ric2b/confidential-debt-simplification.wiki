@@ -9,7 +9,7 @@ In order to ensure confidentiality, availability and integrity of the exchanged 
 
 ### Registration 
 
-![Registration Protocol](https://github.com/ric2b/confidential-debt-simplification/blob/master/media/protocol/CSC_project_protocol_Invite.png)
+[![Registration Protocol](https://github.com/ric2b/confidential-debt-simplification/blob/master/media/protocol/CSC_project_protocol_Invite.png)](https://github.com/ric2b/confidential-debt-simplification/blob/master/media/protocol/CSC_project_protocol_Invite.png)
 
 
 Involved entities:
