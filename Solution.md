@@ -93,7 +93,7 @@ User C2 can ask for pending UOMEs by issuing a PENDING request.
 
 **_(8)_** The Main Server replies with C2 total balance and all the relevant parameters of the UOME issued by C1. C1 signature is also sent so that C2 can check that the UOME he is receiving was effectively issued by a valid user C1
 
-###ACCEPT UOME
+####ACCEPT UOME
 User C2 confirms the UOME received in PENDING
 
 **_(9)_** C2 signs everything and accept the UOME
