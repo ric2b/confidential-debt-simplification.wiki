@@ -32,7 +32,7 @@ Every requirement you try to meet ultimately boils down to one of these three pi
 
 
 ## Protocol
-In order to ensure confidentiality, availability and integrity of the exhanged information and to prevent attacks that could undermine these principles, a security protocol has been implemented. A detailed description will be given below.
+In order to ensure confidentiality, availability and integrity of the exhanged information and to prevent attacks that could undermine these principles, a security protocol for user registration has been implemented. A detailed description is given below.
 
 ### Used cryptographic protocols
 * **HTTPS:** all the involved communications use HTTPS to encrypt the traffic. In this way, confidentiality of the exchanged information is ensured and man-in-the-middle attacks are prevented. HTTPS connection negotiations procedures provide also protection against most of the relevant replay attacks.
@@ -45,8 +45,8 @@ In order to ensure confidentiality, availability and integrity of the exhanged i
 Involved entities:
 * **Group Server** 
 * **Main Server**
-* **User 1 (U1):** the inviter. This user is already registered in the Group Server and he is part of a certain group G1 and therefore he can invite other users to join the same group. He is identified by his **public key C1**. 
-* **User 2 (U2):**the invitee. This user is not registered and he wants to join group G1. This user is identified by his **public key C2**. 
+* **User 1 (U1):** the inviter. This user is already registered in the Group Server as part of group G1 and therefore he can invite other users to join the same group. He is identified by his **public key C1**. 
+* **User 2 (U2):** the invitee. This user is not registered and he wants to join group G1. This user is identified by his **public key C2**. 
 
 For simplicity some assumptions are made:
 * U1 knows the public key of U2 and U2 knows the public key of U1
