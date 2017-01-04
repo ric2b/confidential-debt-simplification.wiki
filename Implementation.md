@@ -14,8 +14,6 @@ HTTPS is the standard protocol used in every web application.
 
 RSA is an asymmetric cryptosystem. It uses two different but mathematically linked keys, one public and one private. The public key can be shared with everyone, whereas the private key must be kept secret. In RSA cryptography, both the public and the private keys can encrypt a message; the opposite key from the one used to encrypt a message is used to decrypt it. This attribute is one reason why RSA has become the most widely used asymmetric algorithm: It provides a method of assuring the confidentiality, integrity, authenticity and non-reputability of electronic communications and data storage. Here we use RSA for two different purposes: authentication and non-repudiation.
 
-We used keys with 2048 bits, which is currently considered to be the minimum size required for the modulus of the RSA keys to ensure safety against brute-force attacks given the current computer power available.
-
 We rely on digital signatures to authenticate users and to prevent entities from repudiating some of their activity. For actions like invitations, registrations, and transactions signatures of the entities involved are kept to avoid non-repudiation. Consequently, we should guarantee that signing and verifying is done correctly. Although the algorithm used to sign a message and verify the signature is the same as for encrypting and decrypting, there are very important differences between the two processes. First of all, you sign the hash of the message and not the message itself, opposed to encrypting where you encrypt the actual message. Consequently, to verify have to have the message itself and compute its hash value, then decrypt the signature and compare the hash of the message with the result of the decryption. To summarize:
 
 Signing: 
@@ -33,7 +31,7 @@ Verifying:
 
 Practical RSA implementations typically embed some form of structured, randomized padding into the value the message _m_ before encrypting/signing it. This padding ensures that _m_ does not fall into the range of insecure plaintexts, and that a given message, once padded, will encrypt to one of a large number of different possible ciphertexts. RSA padding schemes must be carefully designed so as to prevent sophisticated attacks which may be facilitated by a predictable message structure. Once again, the padding scheme used for signing/verifying is different from the one used for encrypting/decrypting. To encrypt/decrypt the current recommended standard is the Optimal Asymmetric Encryption Padding ([OAEP](https://en.wikipedia.org/wiki/Optimal_asymmetric_encryption_padding)) scheme. However, for sign/verify the current recommended standard if the Probabilistic Signature Scheme for RSA ([RSA-PSS](https://en.wikipedia.org/wiki/PKCS_1)). Of course, we follow the standards and use the RSA-PSS scheme.
 
-
+The security of an RSA key is in the size of the modulus. We used a modulus with 2048 bits, which is currently considered to be the minimum size required to ensure safety against brute-force attacks given the current computer power available.
 
 ### Used cryptographic protocols
 * **HTTPS:** all the involved communications use HTTPS to encrypt the traffic. In this way, confidentiality of the exchanged information is ensured and man-in-the-middle attacks are prevented. HTTPS provides also protection against replay attacks (TODO: all kind of replay attacks? Should I describe the mechanisms used? Can't find any information) 
