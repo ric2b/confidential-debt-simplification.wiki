@@ -123,10 +123,12 @@ At the end my `/etc/apache2/sites-available/000-default.conf` looked like this:
 
 # Enabling HTTPS on Apache
 
+http://stackoverflow.com/a/32815602
+http://stackoverflow.com/a/35270808
 https://docs.djangoproject.com/en/1.10/topics/security/#ssl-https
 
 # Security concerns
-You **MUST**:
+### You **MUST**:
 - Change the `secret_key.txt` on each server's folder
 - Generate new keys for the servers:
   1. `python3`
@@ -138,7 +140,7 @@ You **MUST**:
 - Set ALLOWED_HOSTS (see [here](https://docs.djangoproject.com/en/1.8/howto/deployment/checklist/#environment-specific-settings))
 - Configure a frequent backup of the database
 
-You should also:
+### You should also:
 - Run `python3 manage.py check --deploy` from each server's folder main folder to get security warnings from Django
 - Check the [Django deployment checklist](https://docs.djangoproject.com/en/1.8/howto/deployment/checklist/)
 - Check Django's [additional security topics](https://docs.djangoproject.com/en/1.10/topics/security/#additional-security-topics)
