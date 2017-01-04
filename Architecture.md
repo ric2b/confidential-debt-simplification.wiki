@@ -14,29 +14,25 @@ The system is comprised with three components: the group server, the main server
 
 The use of a proxy server does not imply that the user establishes an HTTPS connection with the proxy server, which in turn establishes another HTTPS connection with the main server and just forwards the messages. No, this is no good, since the proxy server would have access to the information in the transactions. Instead we establish an HTTPS connection with the main server with the proxy server working as a man in the middle. Of course, we know that HTTPS protects all information against man in the middle attacks an, therefore, the proxy server would not have access to any of the information in the transactions. The only information the proxy server knows is that a user with some IP address made a request to the main server.
 
-This strategy works very well if the server managers don't collude with each other. The main server should be managed by a stranger, since group members know everyone's identity. Imagine it as public service, like GitHub. If it's large enough it won't risk its reputation by colluding with someone only to get a single group's information. We argue that it won't even care enough about a single group's information anyway.
-
-
-
-
-
-
-
-
-
-
-You probably noticed a third server, the _proxy server_. It will most likely run on the same machine as the _group server_, all it has to do is mask the IP address of users that want to talk to the _main server_, by relaying their communication. It can't read/modify anything because the communication is encrypted with HTTPS
-
-As you can see on the diagram, the _main server_ should be managed by a stranger, since group members know everyone's identity. Imagine it as public service, like GitHub. If it's large enough it won't risk it's reputation by colluding with someone only to get a single group's information (it probably won't even care enough about a single group's information anyway)
-
+This strategy works very well if the server managers don't collude with each other. The main server should be managed by a stranger, since group members know everyone's identity. Imagine it as public service, like GitHub. If it's large enough it won't risk its reputation by colluding with someone only to get a single group's information. We argue that it won't even care enough about a single group's information anyway
 
 ## User Authentication
 
-We do not use a standard username and password scheme to authenticate the user, moreover we never establish an authenticated session between the user and the servers. Instead we rely on the authentication capability of [RSA](https://en.wikipedia.org/wiki/RSA_(cryptosystem)) to authenticate the users with both the group and the main servers.
+We do not use a standard username and password scheme to authenticate the user, moreover we never establish an authenticated session between the user and the servers. Instead we rely on the authentication capability of [RSA](https://en.wikipedia.org/wiki/RSA_(cryptosystem)) to authenticate the users with both the group and the main servers. Please refer to [RSA Usage](Implementation#rsa) to check how we actually use RSA to sign and verify.
 
 When a user is created it generates a public key and a private key. The public key is used as the user identifier and must be unique for every user. All members of the group may have access to this key, including the group server and the main server. The private key is kept stored locally, encrypted with a secure password. This keys is **NEVER** shared with anyone and never sent through the network!
 
 There is never a session established between the users and any of the servers. Consequently, the users need to identify themselves every time they make a request. They accomplish this by appending their ID to the request they send to the server. When the servers receive the request, since both the group and the main server keep a record of the registered IDs, they can check their databases and to see if the received ID is registered. However, just claiming to be user C1 does not prove that I am user C1. I need to prove I really am user C1. We accomplish this by having the users sign every request they make and send both the request and its signature to the servers. The servers can then check the signature and confirm that the user claiming to be user C1 really is user C1. Actually what the server is checking is if a user claiming to be the user with public key C1 knows the private key corresponding to C1. For this reason the private key should never be shared with anyone!
+
+## Non-Repudiation
+
+An important question to have is "Can a user claim the server forged something in his name?" A user that owed money might feel inclined to claim that a transaction was forged and that he doesn't owe it. Sure, since it's probably a group of friends this is unlikely, but the system should still prevent such claims. So what prevents a user from doing it?
+
+Signatures! We take advantage of the power of RSA to prevent repuditory behavior. The way it works is: since only the user has access to its private key, he is the only one able to digitally sign any message with that key, therefore, any message signed with his private key (signature) could only have been signed by that user. With this in mind, we force all transactions to be signed by each user involved. Thus, preventing a user from claiming, later on, that he/she did not accept the transaction.
+
+The servers themselves also have RSA keys, so that the servers also cannot repudiate certain messages (like proving a user was accepted into the group, in case the group server owner decides to delete the user from it's records because he owes him a lot of money).
+
+In short, every entity involved in the system will hold RSA keys and signatures are used in pretty much every action.
 
 ## Protocol
 
