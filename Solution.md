@@ -100,4 +100,10 @@ User C2 confirms the UOME received in PENDING
 
 **_(10)_** The Main server stores the signature received in C2 as a future proof that the UOME was accepted by C2. The correct operation is acknowledged in _(11)_ 
 
-####
+### MINOR REQUESTS
+
+#### CHECK TOTALS
+C1 wants to check his total debts.
+
+**_(1)_** A request signed by C1 is sent to the Main Server
+**_(2)_** The Main Server replies with an array of totals (since totals can include multiple users). This response is encrypted in order to ensure the confidentiality.
