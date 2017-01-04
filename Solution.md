@@ -52,7 +52,19 @@ For simplicity some assumptions are made:
 The registration process, as shown in the above diagram, is divided in three main steps:
 
 #### INVITE
-U1 sends a request of registration for user U2 to the group server. U1 includes in his request his own identifier (C1), U2 identifier (C2) and U2 email address along with a signed 
+U1 sends a request of registration for user U2 to the group server. U1 includes in his request his own identifier (C1), U2 identifier (C2) and U2 email address, along with a signature of all the previous mentioned parameters. The signature is then stored in the group server database. In this way we have an irrefutable proof that U1 effectively invited U2 and therefore must be responsible for the behaviour of that user. This technique is used multiple times in our project in order to guarantee non-repudiation of some performed actions.
+
+The group server sends an email to U2 containing all the necessary information to complete the registration:
+* The URL of the proxy server, necessary to communicate with the main server through the proxy server;
+* The group server public key GS, necessary to authenticate group server signatures;
+* A secret code. This shared secret between U2 and the group server is necessary in order to prevent an illegitimate user to spoof U2 identity
+
+After the reception of the email the user can effectively proceed with the registration in the main server.
+
+#### JOIN
+ 
+
+
  
 
 
