@@ -39,14 +39,10 @@ The security of an RSA key is in the size of the modulus. We used a modulus with
 
 As mention in the [Protocol](https://github.com/ric2b/confidential-debt-simplification/wiki/Protocol) the communication between the client an both the group and main servers is always secured using HTTPS.  section 
 
-+ Django
-+ Python
-  - memory safe
-- RSA
-  - cryptographic library
-  - how do we sign
-  - 
-- Desktop application
-  - native application
-  - removes all security issues relative to javascript and a browser
-- HTTPS
+## Client application
+
+Initially we intended to follow the current trend and develop a web client that would be able to run in any browser and, consequently, in any operating system (that has a browser). However, we quickly came to the conclusion that using a web application would mean that the user would have to trust the server is sending him the correct code. If you think about it, there is not guarantee that the server will send you a version of the code that you expect. He may send some altered version that does a different thing and may send some sensitive information to the server, for instance you private key.
+
+To solve the problem, we did not see any other solution then developing a native client, and that's what we did. Since all of our work is opensource anybody with the expertise can verify that our code is legit and as long as you download the application from a verified source (such as our github page right here) you can be sure that the code your running does not do any unexpected operations under the hood. The client was developed using python for the backend and the [Qt](www.qt.io) Framework with the [PyQt](https://riverbankcomputing.com/software/pyqt/intro) bindings for the frontend.
+
+Besides ensuring that you run a legit version of the application, one of the big advantages of a native client is that immediately protects the user against all attacks related to javascript and browsers in general. Attacks such as Cross site scripting (XSS), Cross site request forgery (CSRF), and Clickjacking that affect millions of web applications (mostly because people are to lazy to protect against them) are not an issue with a native client.
