@@ -77,6 +77,11 @@ The above diagram shows different requests related to UOMEs. The proxy server is
 
 ####CONFIRM UOME
 
+**_(4)_** To confirm the UOME, C1 signs all the paramenters sent in _(1)_ but adding also the UOME ID. In this way we prevent the Main Server from creating multiple UOMEs with the same signature since now every signature contains the unique ID.
+
+**_(5)_** the signature sent in _(4)_ is stored in the Main Server database to prove that the user effectively issued the UOME. The UOME is then correctly confirmed and an acknowledgment is sent back to the user as shown in _(6)_
+
+####PENDING
 
 
 ####
