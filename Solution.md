@@ -112,7 +112,7 @@ C1 wants to check his total debts.
 **_(2)_** The Main Server replies with an array of totals (since totals can include multiple users). This response is encrypted in order to ensure the confidentiality.
 
 #### GET NAME
-![]( https://github.com/ric2b/confidential-debt-simplification/blob/master/media/protocol/CSC_project_protocol_Check_Totals.png?raw=true )
+![]( https://github.com/ric2b/confidential-debt-simplification/blob/master/media/protocol/CSC_project_protocol_Check_Key_map.png?raw=true )
 
 C1 can make a request to ask for email address associated to a certain email to the group server
 
