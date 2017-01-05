@@ -103,7 +103,7 @@ User C2 confirms the UOME received in PENDING
 ### MINOR REQUESTS
 
 #### CHECK TOTALS
-![]( confidential-debt-simplification/media/protocol/CSC_project_protocol_Check_Totals.png )
+![]( https://github.com/ric2b/confidential-debt-simplification/blob/master/media/protocol/CSC_project_protocol_Check_Totals.png?raw=true )
 
 C1 wants to check his total debts.
 
