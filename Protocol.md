@@ -1,13 +1,4 @@
-# Solution
-
-## Protocol
-In order to ensure confidentiality, availability and integrity of the exchanged information and to prevent attacks that could undermine these principles, a security protocol for user registration has been implemented. A detailed description is given below.
-
-### Used cryptographic protocols
-* **HTTPS:** all the involved communications use HTTPS to encrypt the traffic. In this way, confidentiality of the exchanged information is ensured and man-in-the-middle attacks are prevented. HTTPS connection negotiations procedures provide also protection against most of the relevant replay attacks.
-* **RSA:** cryptosystem used to generate asymmetric key pairs of 2048 bits. Asymmetric keys are used for authenticating messages sent by the involved entities by means of signatures. To protect the integrity of the signatures an hashing algorithm (TODO: SHA2?) is used to hash the signed message. 
-
-### Registration of user with the Group Server 
+## User Registration
 
 [![Registration Protocol](https://github.com/ric2b/confidential-debt-simplification/blob/master/media/protocol/CSC_project_protocol_Invite.png)](https://github.com/ric2b/confidential-debt-simplification/blob/master/media/protocol/CSC_project_protocol_Invite.png?raw=true)
 
@@ -56,7 +47,7 @@ After the reception of the email the user can effectively proceed with the regis
 
 **_(11)_** The Group Server then definitively confirms the user and communicates to U2 that he is successfully registered. From now on, U2 will be part of G1 and other invitations can be issued by him.
 
-### Group server registration
+## Group Rerver Registration
 A user (group server manager) wants to register a new Group Server and a new Proxy server with the main server.
 
 [![Registration Protocol](https://github.com/ric2b/confidential-debt-simplification/blob/master/media/protocol/CSC_project_protocol_Group_server_Registration.png)](https://github.com/ric2b/confidential-debt-simplification/blob/master/media/protocol/CSC_project_protocol_Group_server_Registration.png?raw=true)
@@ -66,7 +57,7 @@ CSC_project_protocol_Group_server_Registration.png
 
 **_(2)_** The Main Server replies confirming the correct registration
 
-###UOMEs 
+## Managing UOMEs 
 
 [![UOMes](https://github.com/ric2b/confidential-debt-simplification/blob/master/media/protocol/CSC_project_protocol_UOMe.png)](https://github.com/ric2b/confidential-debt-simplification/blob/master/media/protocol/CSC_project_protocol_UOMe.png?raw=true)
 
@@ -100,7 +91,7 @@ User C2 confirms the UOME received in PENDING
 
 **_(10)_** The Main server stores the signature received in C2 as a future proof that the UOME was accepted by C2. The correct operation is acknowledged in _(11)_ 
 
-### MINOR REQUESTS
+## Other Requests
 
 #### CHECK TOTALS
 ![]( https://github.com/ric2b/confidential-debt-simplification/blob/master/media/protocol/CSC_project_protocol_Check_Totals.png?raw=true )
