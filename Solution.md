@@ -107,3 +107,10 @@ C1 wants to check his total debts.
 
 **_(1)_** A request signed by C1 is sent to the Main Server
 **_(2)_** The Main Server replies with an array of totals (since totals can include multiple users). This response is encrypted in order to ensure the confidentiality.
+
+#### GET NAME
+C1 can make a request to ask for email address associated to a certain email to the group server
+
+**_(1)_** the Group Server is asked for C2 email address. C1 signs C2 and G1 and send the request to authenticate himself.
+**_(2)_** the Group Server replies with the requested information, including also the signature of C2 aquired during the registration process to prove that email is really the one belonging to C2.
+
