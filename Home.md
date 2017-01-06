@@ -1,3 +1,5 @@
+[![Registration Protocol](https://github.com/ric2b/confidential-debt-simplification/blob/master/README.md)](https://github.com/ric2b/confidential-debt-simplification/blob/master/README.md?raw=true)
+
 # Group Bank
 
 ### A Warning
