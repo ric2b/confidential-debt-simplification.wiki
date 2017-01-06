@@ -20,5 +20,5 @@
   2. [RSA](Implementation#rsa)
  3. [Client application](Implementation#client-application)
  4. [Request Formats](Request-formats)
-5. [Main/Group Server Setup](Setting-up-the-group-and-main-servers-and-related-security-concerns)
+5. [Main/Group Server Setup](Main-and-Group-Servers-Setup-and-Security-Concerns)
 6. [Proxy Server Setup](Setting-up-the-proxy-server#proxy-server-setup)
