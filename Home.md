@@ -1,5 +1,3 @@
-[![Registration Protocol](https://github.com/ric2b/confidential-debt-simplification/blob/master/README.md)](https://github.com/ric2b/confidential-debt-simplification/blob/master/README.md?raw=true)
-
 # Group Bank
 
 ### A Warning
@@ -15,7 +13,7 @@ In the end, it is possible that nobody owes anyone anything or that everything c
 You can create a group in Group Bank with a bunch of your friends and you can start issuing loans to each other. Group Bank keeps track of all the loans and gives you the most efficient way (in number of transactions) of settling your debt within the group.
 
 Essentially, turning the mess on the left (and it is a very small example) into a manageable thing, on the right:
-![Solution example](https://github.com/ric2b/confidential-debt-simplification/blob/master/media/Example.png)
+![Solution example](media/Example.png)
 
 ### Ok, how? I don't want my transactions out in the open
 The system relies on a fundamental idea: The identities of the users should be decoupled from the transaction history, such that any one server knows, at most, just one of them. If the server managers don't collude with each other (we'll explain later why this would be unlikely), your transaction data is safe. 
@@ -26,7 +24,7 @@ The users in a group should still be able to identify each other, of course. Thi
 This server keeps track of who is associated with each random number, so that when the _main server_ says "settle your debt by paying 5€ to #9619827364912", the application can show you "settle your debt by paying 5€ to Alice"
 
 Here's a diagram of the architecture:
-![Project architecture](https://github.com/ric2b/confidential-debt-simplification/blob/master/media/project_architecture.png)
+![Project architecture](media/project_architecture.png)
 
 You probably noticed a third server, the _proxy server_. It will most likely run on the same machine as the _group server_, all it has to do is mask the IP address of users that want to talk to the _main server_, by relaying their communication. It can't read/modify anything because the communication is encrypted with HTTPS
 
@@ -76,17 +74,18 @@ This includes things like making server setup simpler and creating binaries for 
 
 We've had a few cool ideas for improvements, like changing the key type from RSA to ECDSA, which allows for much (much!) shorter keys with the same ammount of security but, most importantly, every user can then have a valid [Bitcoin](https://en.wikipedia.org/wiki/Bitcoin) address, which means we can potentially have a "pay with bitcoin" button on the client ;) 
 
-![Bitcoin logo](https://github.com/ric2b/confidential-debt-simplification/blob/master/media/Bitcoin_logo.svg.png)
+![Bitcoin logo](media/Bitcoin_logo.svg.png)
 
 
 ### Check out our wiki for more:
 - What we are trying to do
 - How our protocol works and why we made certain decisions
 - What we used to implement it and why
-- [How to set up the servers and what security concerns you should have if you manage them](Setting-up-the-group-and-main-servers-and-related-security-concerns)
+- [How to set up the servers and what security concerns you should have if you manage them](../../wiki/Setting-up-the-group-and-main-servers-and-related-security-concerns)
 - Our Internal API, i.e. the formal description of how the client interacts with the servers
 - Planned improvements and ideas
 
 ### And check out our diagrams of the protocol on LucidChart:
 https://www.lucidchart.com/documents/view/05b1039e-27e5-4b08-a8c7-19e3b0b3e155
 
+### And also [our presentation](https://docs.google.com/presentation/d/1XSB3_lZFF1ZjAyNZu6c2bmq_tUqx8GBI4DY8JDDgCrc/edit#slide=id.g1b6e943af2_0_0)
